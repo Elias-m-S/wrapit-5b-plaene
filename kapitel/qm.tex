@@ -1,16 +1,12 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{../common/wrapit}
+% Qualitätsmanagementplan (QM) – Inhalt des Plans. Kompiliert wird über qm.tex (zweimal xelatex qm.tex).
 \plantitel{Qualitätsmanagementplan}\plankurz{QM-Plan}\rolle{Qualitätssicherungsverantwortliche:r}
 \revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
 \newcommand{\kaestchen}{{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{0.7em}\hspace{0.7em}}}}
-\begin{document}
 \setlength{\emergencystretch}{2em}
-\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+\planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
            0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
            1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
-\tableofcontents
-\clearpage
 
 % =====================================================================
 \section{Einführung: Projekt und Rolle}
@@ -213,17 +209,13 @@ Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; welche Qualit
 
 % =====================================================================
 \clearpage
-\input{../common/verzeichnisse}
-
-\renewcommand{\refname}{Quellenverzeichnis}
-\begin{thebibliography}{99}
-\addcontentsline{toc}{section}{Quellenverzeichnis}
+\begin{planverzeichnisse}
 \bibitem[Crosby, 1979]{crosby} Crosby, P.\,B. (1979). \emph{Quality is Free}. McGraw-Hill.
 \bibitem[DIN EN ISO 9000, 2015]{iso9000} DIN EN ISO 9000:2015. \emph{Qualitätsmanagementsysteme – Grundlagen und Begriffe}. Beuth.
 \bibitem[DIN EN ISO 9001, 2015]{iso9001} DIN EN ISO 9001:2015. \emph{Qualitätsmanagementsysteme – Anforderungen}. Beuth.
 \bibitem[Wertheimer, 2025]{wert-qm} Wertheimer, S. (2025). \emph{Advanced Software Engineering – 3.3 Qualitätsmanagement} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
-\end{thebibliography}
+\end{planverzeichnisse}
 
 % =====================================================================
 \anhang
@@ -265,5 +257,3 @@ Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; welche Qualit
 
 \textbf{Ergebnis:} \kaestchen~bestanden \quad \kaestchen~bedingt bestanden \quad \kaestchen~nicht bestanden\\[6pt]
 Datum, Unterschrift Qualitätssicherung: \rule{5cm}{0.4pt}
-
-\end{document}

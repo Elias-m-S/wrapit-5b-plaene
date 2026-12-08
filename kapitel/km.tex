@@ -1,14 +1,10 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{../common/wrapit}
+% Konfigurations- und Änderungsmanagementplan (KM) – Inhalt des Plans. Kompiliert wird über km.tex (zweimal xelatex km.tex).
 \plantitel{Konfigurations- und Änderungsmanagementplan}\plankurz{KM-Plan}\rolle{Konfigurationsmanager:in}\revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
-\begin{document}
 \setlength{\emergencystretch}{3em}
-\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+\planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
            0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
            1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
-\tableofcontents
-\clearpage
 
 % =====================================================================
 \section{Einführung: Projekt und Rolle}
@@ -216,16 +212,12 @@ Dieser Plan regelt, wie Stände gekennzeichnet, verwaltet und geändert werden, 
 
 % =====================================================================
 \clearpage
-\input{../common/verzeichnisse}
-
-\renewcommand{\refname}{Quellenverzeichnis}
-\begin{thebibliography}{99}
-\addcontentsline{toc}{section}{Quellenverzeichnis}
+\begin{planverzeichnisse}
 \bibitem[IEC 61508-3, 2010]{iec61508} IEC 61508-3:2010. \emph{Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software}. IEC.
 \bibitem[ISO 10007, 2017]{iso10007} ISO 10007:2017. \emph{Qualitätsmanagement – Leitfaden für Konfigurationsmanagement}. Beuth.
 \bibitem[Preston-Werner, o.\,J.]{semver} Preston-Werner, T. (o.\,J.). \emph{Semantic Versioning 2.0.0}. Abgerufen am 30.11.2026 von https://semver.org
 \bibitem[Wertheimer, 2023b]{wert-km} Wertheimer, S. (2023b). \emph{Advanced Software Engineering – 3.2 Konfigurationsmanagement} [Vorlesungsfolien]. DHBW Ravensburg.
-\end{thebibliography}
+\end{planverzeichnisse}
 
 % =====================================================================
 \anhang
@@ -249,5 +241,3 @@ Status & abgeschlossen am 25.06.2027, enthalten in \mbox{BL-2}\\
 \bottomrule
 \end{tabularx}
 \end{table}
-
-\end{document}

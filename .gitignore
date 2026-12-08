@@ -1,0 +1,22 @@
+# LaTeX-Hilfsdateien
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.xdv
+*.bbl
+*.blg
+missfont.log
+
+# PDFs nur unter referenz/ versionieren
+*.pdf
+!/referenz/*.pdf
+
+# Name und Matrikelnummer – nie committen
+lokal.tex

@@ -1,12 +1,11 @@
 % =====================================================================
-% wrapit.sty – gemeinsame Vorlage für alle fünf Pläne von Projekt 5b
+% style.tex – gemeinsames Layout für alle fünf Pläne von Projekt 5b
 % "WrapIt! 4.0" (Advanced Software Engineering II, DHBW Ravensburg)
 % Kompilieren mit XeLaTeX (zweimal, wegen Seitenzahlen/Verweisen)
 % Layoutregeln laut Vorgehen Kap. 5: Arial 11 pt, einfacher
 % Zeilenabstand, 6 pt nach Absatz, "Tabelle x / Abbildung x"
 % =====================================================================
-\NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{wrapit}[2026/11/30 Gemeinsame Vorlage Projekt 5b]
+\makeatletter
 
 % ---------- Sprache, Schrift --------------------------------------------
 \RequirePackage{fontspec}
@@ -77,6 +76,25 @@
 \RequirePackage{lastpage}
 \RequirePackage{float}
 \RequirePackage{needspace}
+% needspace ab v1.3f (TeX Live 2026) verrechnet den Abstand vor \Needspace mit der
+% folgenden Überschrift; das verschiebt Seitenumbrüche gegenüber Rev. 1.0.
+% Damit alle TeX-Live-Versionen gleich umbrechen, gilt hier die Definition v1.3d.
+\renewcommand{\Needspace}{\@ifstar{\@sneedsp@}{\@needsp@}}
+\renewcommand{\@sneedsp@}[1]{\par \penalty-100\begingroup
+  \setlength{\dimen@}{#1}%
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim \dimen@>\dimen@ii
+    \break
+  \fi\endgroup}
+\renewcommand{\@needsp@}[1]{\par \penalty-100\begingroup
+  \setlength{\dimen@}{#1}%
+  \dimen@ii\pagegoal \advance\dimen@ii-\pagetotal
+  \ifdim \dimen@>\dimen@ii
+    \ifdim \dimen@ii>\z@
+      \vfil
+    \fi
+    \break
+  \fi\endgroup}
 \RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
 
 % ---------- Metadaten des Plans --------------------------------------------
@@ -146,4 +164,10 @@
 % Zitate mit runden Klammern: (Autor, Jahr) statt [Autor, Jahr]
 \renewcommand{\@cite}[2]{(#1\if@tempswa , #2\fi)}
 
-\endinput
+% Tabellennummerierung: Neuere longtable-Versionen (ab TeX Live 2023, auch Overleaf)
+% zählen auch longtables ohne \caption als Tabelle. Innerhalb einer Gruppe
+% verhindert \ohneTabellennummer das (genutzt in verzeichnisse.tex), sodass
+% TeX Live 2022 und aktuelle Versionen gleich nummerieren.
+\newcommand{\ohneTabellennummer}{\def\LTcaptype{}}
+
+\makeatother

@@ -1,14 +1,10 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{../common/wrapit}
+% Risikomanagementplan (RM) – Inhalt des Plans. Kompiliert wird über rm.tex (zweimal xelatex rm.tex).
 \plantitel{Risikomanagementplan}\plankurz{RM-Plan}\rolle{Risikomanager:in}\revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
-\begin{document}
 \setlength{\emergencystretch}{2em}
-\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+\planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
            0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
            1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
-\tableofcontents
-\clearpage
 
 % =====================================================================
 \section{Einführung: Projekt und Rolle}
@@ -238,11 +234,7 @@ Das Risikomanagement erkennt, bewertet und verfolgt Risiken. Es plant keine Term
 Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Liefertermin und gemeinsames Risiko (\mbox{R-06}) stimmen wir mit ihr ab. Beim Ingenieurbüro bewerte ich ebenfalls nur die Folgen für unser Projekt (\mbox{R-04}, \mbox{R-05}).
 
 \clearpage
-\input{../common/verzeichnisse}
-
-\renewcommand{\refname}{Quellenverzeichnis}
-\begin{thebibliography}{99}
-\addcontentsline{toc}{section}{Quellenverzeichnis}
+\begin{planverzeichnisse}
 \bibitem[Wertheimer, 2023a]{wert-rm} Wertheimer, S. (2023a). \emph{Advanced Software Engineering – 3.1 Risikomanagement} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Brooks, 1995]{brooks} Brooks, F.\,P. (1995). \emph{The Mythical Man-Month} (Anniversary Ed.). Addison-Wesley.
@@ -250,7 +242,7 @@ Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Liefertermin 
 \bibitem[ISO 31000, 2018]{iso31000} ISO 31000:2018. \emph{Risikomanagement – Leitlinien}. Beuth.
 \bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
 \bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
-\end{thebibliography}
+\end{planverzeichnisse}
 
 % =====================================================================
 \anhang
@@ -287,5 +279,3 @@ Auslöser: Der Hardware-Prototyp ist zwei Wochen nach M2 (05.07.2027) noch nicht
   \item Mehraufwand getrennt buchen, bis zur Klärung hilft die Risikoreserve.
   \item Ende, wenn der ganze Prototyp da ist; danach \mbox{R-04}, \mbox{R-05} und \mbox{R-09} neu bewerten.
 \end{itemize}
-
-\end{document}

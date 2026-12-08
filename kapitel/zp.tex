@@ -1,5 +1,4 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{../common/wrapit}
+% Zeit-, Meilenstein- und Personalplan (ZP) – Inhalt des Plans. Kompiliert wird über zp.tex (zweimal xelatex zp.tex).
 \plantitel{Zeit-, Meilenstein- und Personalplan}\plankurz{ZP-Plan}\rolle{Projektleiter:in}
 \revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
@@ -12,13 +11,10 @@
 }
 
 \setlength{\emergencystretch}{3em}% verhindert überlange Zeilen bei Datumsangaben
-\begin{document}
-\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+\planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
            0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
            1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
 
-\tableofcontents
-\clearpage
 
 % =====================================================================
 \section{Einführung: Projekt und Rolle}
@@ -278,11 +274,7 @@ Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Schnittstelle
 
 % =====================================================================
 \clearpage
-\input{../common/verzeichnisse}
-
-\renewcommand{\refname}{Quellenverzeichnis}
-\begin{thebibliography}{99}
-\addcontentsline{toc}{section}{Quellenverzeichnis}
+\begin{planverzeichnisse}
 \bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Wertheimer, 2023d]{wert-pm2} Wertheimer, S. (2023d). \emph{Advanced Software Engineering – 3.4 Projektmanagement II} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Royce, 1970]{royce} Royce, W.\,W. (1970). Managing the Development of Large Software Systems. In \emph{Proceedings of IEEE WESCON} (S.~1--9).
@@ -290,7 +282,7 @@ Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Schnittstelle
 \bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
 \bibitem[IEC 61508-3, 2010]{iec61508} IEC 61508-3:2010. \emph{Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software}. IEC.
 \bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
-\end{thebibliography}
+\end{planverzeichnisse}
 
 % =====================================================================
 \anhang
@@ -327,4 +319,3 @@ Qualität & laut Qualitätssicherung keine Verstöße gegen MISRA-Pflichtregeln\
 Nächste Schritte & Prototyp und QG2 am 05.07.2027, Start \mbox{AP-530}\\
 \bottomrule
 \end{tabularx}}
-\end{document}

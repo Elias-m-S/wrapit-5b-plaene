@@ -1,0 +1,25 @@
+% =====================================================================
+% main.tex – gemeinsames Hauptdokument für alle fünf Pläne von Projekt 5b
+% Nicht direkt kompilieren, sondern rm.tex, zp.tex, km.tex, ep.tex oder qm.tex
+% (die setzen \plan). Zweimal: xelatex km.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\input{style}
+
+% Name und Matrikelnummer nur lokal (lokal.tex wird nicht committet, siehe README)
+\IfFileExists{lokal.tex}{\input{lokal.tex}}{}
+
+% Deckblatt mit Änderungshistorie, danach Inhaltsverzeichnis
+\newcommand{\planbeginn}[1]{\deckblatt{#1}\tableofcontents\clearpage}
+
+% Abkürzungs- und Begriffsverzeichnis (gemeinsam, verzeichnisse.tex),
+% danach Quellenverzeichnis mit den \bibitem-Einträgen des Plans (aus quellen.tex kopiert)
+\newenvironment{planverzeichnisse}
+  {\input{verzeichnisse}%
+   \renewcommand{\refname}{Quellenverzeichnis}%
+   \begin{thebibliography}{99}\addcontentsline{toc}{section}{Quellenverzeichnis}}
+  {\end{thebibliography}}
+
+\begin{document}
+\input{kapitel/\plan}
+\end{document}

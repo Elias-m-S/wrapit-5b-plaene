@@ -1,14 +1,10 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage{../common/wrapit}
+% Entwicklungsplan (EP) – Inhalt des Plans. Kompiliert wird über ep.tex (zweimal xelatex ep.tex).
 \plantitel{Entwicklungsplan}\plankurz{EP}\rolle{Technische Leitung}\revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
-\begin{document}
 \setlength{\emergencystretch}{2em}
-\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+\planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
            0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
            1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
-\tableofcontents
-\clearpage
 
 % =====================================================================
 \section{Einführung: Projekt und Rolle}
@@ -239,11 +235,7 @@ Mechanik und Elektronik verantwortet das Ingenieurbüro. Unsere Software greift 
 
 % =====================================================================
 \clearpage
-\input{../common/verzeichnisse}
-
-\renewcommand{\refname}{Quellenverzeichnis}
-\begin{thebibliography}{99}
-\addcontentsline{toc}{section}{Quellenverzeichnis}
+\begin{planverzeichnisse}
 \bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
 \bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
 \bibitem[IEC 61508-3, 2010]{iec61508} IEC 61508-3:2010. \emph{Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software}. IEC.
@@ -253,7 +245,7 @@ Mechanik und Elektronik verantwortet das Ingenieurbüro. Unsere Software greift 
 \bibitem[Wertheimer, 2025]{wert-qm} Wertheimer, S. (2025). \emph{Advanced Software Engineering – 3.3 Qualitätsmanagement} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
 \bibitem[Wertheimer, 2023d]{wert-pm2} Wertheimer, S. (2023d). \emph{Advanced Software Engineering – 3.4 Projektmanagement II} [Vorlesungsfolien]. DHBW Ravensburg.
-\end{thebibliography}
+\end{planverzeichnisse}
 
 % =====================================================================
 \anhang
@@ -296,4 +288,3 @@ REQ-210 & Papier auf berechnete Länge schneiden & -- & TC-210 & bestanden\\
 \bottomrule
 \end{tabularx}
 \end{table}
-\end{document}
