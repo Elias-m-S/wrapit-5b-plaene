@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../common/wrapit}
+\plantitel{Zeit-, Meilenstein- und Personalplan}\plankurz{ZP-Plan}\rolle{Projektleiter:in}
+\revision{1.0}
+% \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
+
+% Planinterne Stile (nur Schwarz/Weiß/Grau)
+\tikzset{
+  ap/.style={wibox,font=\footnotesize,text width=2.08cm,minimum height=0.82cm,inner sep=1.5pt},
+  krit/.style={ap,fill=black!20,line width=1.2pt},
+  tp/.style={wibox,font=\footnotesize\bfseries,text width=2.08cm,minimum height=1.0cm,inner sep=1.5pt},
+}
+
+\setlength{\emergencystretch}{3em}% verhindert überlange Zeilen bei Datumsangaben
+\begin{document}
+\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+           0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
+           1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
+
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Einführung: Projekt und Rolle}
+\subsection{Das Projekt WrapIt! 4.0}
+Unser Kunde, die Freude \& Partner KG, verkauft Bücher und Geschenkartikel. Für ihre Filialen soll das WrapIt!~4.0 entstehen, eine Maschine, die quaderförmige Geschenke selbstständig verpackt. Ein 3D-Scanner misst das Geschenk aus, ein Spender gibt das passende Stück Geschenkpapier aus und schneidet es zu, und ein Falttisch faltet das Papier um das Geschenk und klebt es zu. Auftragnehmer ist TSX Software Services. Wir als Projekt 5b schreiben die Steuersoftware für Papierspender, Zuschnitt und Falttisch. Dazu gehören auch die Sicherheitsfunktionen, die verhindern, dass sich jemand am Messer oder an der Falzvorrichtung verletzt. Die Scanner-Software kommt von einem anderen Team im Haus, Mechanik und Elektronik baut ein Ingenieurbüro im Auftrag des Kunden. Eine Schleife um das Geschenk gibt es erst in Version~2, andere Formen als Quader verarbeitet die Maschine nicht.
+
+Der Kunde gibt feste Termine vor: Start ist am 04.01.2027, die Messe am 15.02.2028 lässt sich nicht verschieben, und die finale Software muss am 31.07.2028 abgenommen sein. Er arbeitet mit klassischem Projektmanagement, strengem Controlling und hohen Ansprüchen an die Qualität. Unser Team ist klein: Neben den Leitungsrollen gibt es nur zwei erfahrene Fachkräfte, den Senior-Entwickler, der als Einziger Erfahrung mit funktionaler Sicherheit hat, und die Anforderungsanalystin. Dazu kommen drei Junior-Entwickler:innen, zwei Junior-Tester:innen und zwei Quereinsteiger. Mehr erfahrenes Personal kann TSX nicht stellen.
+
+\subsection{Meine Rolle und Zweck dieses Plans}
+Als Projektleiter:in bin ich für Termine, Aufwand, Personal und die Berichte an den Kunden verantwortlich und bin seine erste Ansprechperson. Ich darf dem Team fachliche Aufgaben zuweisen. Die Qualitätssicherung ist davon ausgenommen und berichtet an die Qualitätsmanagement-Beauftragte von TSX, damit Projektleitung und Qualitätsprüfung getrennt bleiben \cite[Folie~14]{wert-pm1}.
+
+Dieser Plan legt fest, \emph{was} bis \emph{wann} fertig sein muss, \emph{wer} daran arbeitet und \emph{wie viel Aufwand} eingeplant ist. Er enthält die Meilensteine, den Projektstrukturplan, die Aufwandsschätzung, den Terminplan, den Personal- und Schulungsplan sowie die Regeln für die Fortschrittskontrolle. Die anderen Pläne übernehmen Termine und Aufwände von hier.
+
+% =====================================================================
+\section{Projektziele und Meilensteine}
+Ziele müssen spezifisch, messbar, akzeptiert, realistisch und terminiert sein (SMART), sonst kann man nicht prüfen, ob man sie erreicht hat \cite[Folie~6]{wert-pm1}. Für unser Projekt gelten vier Ziele:
+\begin{enumerate}
+  \item Die Steuersoftware 1.0.0 ist am 31.07.2028 vom Kunden abgenommen (Quality Gate QG5 bestanden).
+  \item Auf der Messe am 15.02.2028 läuft die Messe-Variante 0.9.0 ohne sicherheitsrelevante Störung.
+  \item Der Gesamtaufwand liegt bei höchstens 250 Personenmonaten.
+  \item Die Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05} sind bis M3 am Prototyp getestet.
+\end{enumerate}
+Ziel~4 liegt bewusst vor der Messe, damit dort kein ungeprüftes Gerät läuft. Nach dem magischen Dreieck konkurrieren Zeit, Kosten und Qualität miteinander \cite[Folie~9--10]{wert-pm1}. Bei uns sind die Kosten durch das feste Team begrenzt, der Messetermin steht fest, und bei der Sicherheit machen wir keine Abstriche. Wird es zeitlich eng, kürzen wir deshalb den Funktionsumfang: Kann-Anforderungen wandern per Änderungsantrag in die Folgeversion, Tests werden nicht gekürzt.
+
+Tabelle~\ref{tab:meilensteine} zeigt die Meilensteine M0 bis M5. Ein Meilenstein ist erreicht, wenn das zugehörige Quality Gate bestanden und die Baseline eingefroren ist; die Kriterien der Gates stehen im Qualitätsmanagementplan. Für die Messe gibt es einen Freeze am 01.02.2028. Danach werden nur noch Fehler behoben und keine neuen Funktionen eingebaut, damit zwei Wochen für Aufbau und Probelauf bleiben.
+
+\begin{table}[H]
+\centering\small
+\caption{Meilensteine und Abnahmekriterien}\label{tab:meilensteine}
+\begin{tabularx}{\textwidth}{@{}L{0.7cm}L{3.4cm}L{1.9cm}L{2.5cm}Y@{}}
+\toprule
+\kopf ID & Meilenstein & Datum & Gate, Baseline & Was muss vorliegen?\\
+\midrule
+M0 & Projektstart, Kick-off mit dem Kunden & 04.01.2027 & -- & Pläne vorgestellt, Protokoll vom Kunden bestätigt\\
+M1 & Pflichtenheft verabschiedet & 31.03.2027 & QG1, \mbox{BL-1} & Pflichtenheft geprüft, Sicherheitsfunktionen und Schnittstellen beschrieben\\
+M2 & Hardware-Prototyp übergeben & 05.07.2027 & QG2, \mbox{BL-2} & Prototyp da, Architektur und Safety-Konzept geprüft, Software 0.3.0 läuft in der Simulation\\
+M3 & Erste Tests und Vorführungen beim Kunden & 30.11.2027 & QG3, \mbox{BL-3} & Hauptablauf am Prototyp vorgeführt, \mbox{SF-01} bis \mbox{SF-05} im Systemtest bestanden\\
+M4 & Messe (Freeze am 01.02.2028) & 15.02.2028 & QG4, \mbox{BL-4} & Messe-Variante 0.9.0 sicherheitsgeprüft, Dauerlauf ohne Störung\\
+M5 & Abnahme der finalen Software & 31.07.2028 & QG5, \mbox{BL-5} & Software 1.0.0, Abnahmetest bestanden, Protokoll unterschrieben\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+M2 hängt vom Ingenieurbüro ab. Kommt der Prototyp zu spät, prüfen wir am 05.07.2027 trotzdem unseren eigenen Stand (Architektur, Safety-Konzept, Simulation) und integrieren, sobald die Hardware da ist.
+
+% =====================================================================
+\section{Projektstruktur und Aufwand}
+\subsection{Projektstrukturplan und Arbeitspakete}
+Den Projektstrukturplan (PSP) erstellen wir von oben nach unten: Das Projekt wird in Teilprojekte zerlegt und diese wieder in Arbeitspakete, bis jedes Paket überschaubar ist und ein prüfbares Ergebnis hat \cite[Folie~5]{wert-pm2}. Abbildung~\ref{fig:psp} zeigt die sieben Teilprojekte mit den Nummern 100 bis 700. Die Arbeitspakete 410 bis 460 der Implementierung entsprechen den Bausteinen der Software-Architektur.
+
+\begin{figure}[htb]
+\centering
+\begin{tikzpicture}
+  \node[wibox,font=\small\bfseries] (root) at (8,1.55) {WrapIt! 4.0 -- Steuersoftware (Projekt 5b)};
+  \draw[thick] (root.south) -- (8,0.95);
+  \draw[thick] (1.1,0.95) -- (14.9,0.95);
+  \foreach \x/\n/\t in {1.1/a/{100\\Projekt-\\management},3.4/b/{200\\Anforde\-rungen},5.7/c/{300\\Entwurf},8.0/d/{400\\Implemen\-tierung},10.3/e/{500\\Integration, Test},12.6/f/{600\\Messe, Abnahme},14.9/g/{700\\Personal}}{
+    \draw[thick] (\x,0.95) -- (\x,0.5);
+    \node[tp] (\n) at (\x,0) {\t};
+  }
+  \node[ap,anchor=north] at (1.1,-0.62) {110 Planung};
+  \node[ap,anchor=north] at (1.1,-1.82) {120 Berichte,\\Controlling};
+  \node[ap,anchor=north] at (1.1,-3.02) {130 Risiko-\\management};
+  \node[ap,anchor=north] at (1.1,-4.34) {140 Konfigu-\\rations-\\management};
+  \node[ap,anchor=north] at (1.1,-5.66) {150 Qualitäts-\\sicherung};
+  \node[ap,anchor=north] at (3.4,-0.62) {210 Analyse\\Lastenheft};
+  \node[ap,anchor=north] at (3.4,-1.82) {220 Gefähr-\\dungsanalyse};
+  \node[krit,anchor=north] at (3.4,-3.02) {230\\Pflichtenheft};
+  \node[ap,anchor=north] at (3.4,-4.34) {240 Schnitt-\\stellen};
+  \node[ap,anchor=north] at (5.7,-0.62) {310 Software-\\Architektur};
+  \node[krit,anchor=north] at (5.7,-1.82) {320 Safety-\\Konzept};
+  \node[ap,anchor=north] at (5.7,-3.02) {330\\Simulation};
+  \node[ap,anchor=north] at (8.0,-0.62) {410 Ablauf-\\steuerung};
+  \node[ap,anchor=north] at (8.0,-1.82) {420 Spender,\\Zuschnitt};
+  \node[ap,anchor=north] at (8.0,-3.02) {430 Falttisch,\\Klebung};
+  \node[krit,anchor=north] at (8.0,-4.34) {440 Safety-\\Funktionen};
+  \node[ap,anchor=north] at (8.0,-5.66) {450 Scanner-\\Anbindung};
+  \node[ap,anchor=north] at (8.0,-6.86) {460 Bedien-\\oberfläche};
+  \node[ap,anchor=north] at (10.3,-0.62) {510\\Modultest};
+  \node[ap,anchor=north] at (10.3,-1.82) {520 Test in\\Simulation};
+  \node[krit,anchor=north] at (10.3,-3.02) {530\\Hardware-\\Integration};
+  \node[krit,anchor=north] at (10.3,-4.34) {540\\Systemtest};
+  \node[ap,anchor=north] at (10.3,-5.66) {550\\Abnahmetest};
+  \node[ap,anchor=north] at (12.6,-0.62) {610 Messe-\\Variante};
+  \node[ap,anchor=north] at (12.6,-1.82) {620 Abnahme,\\Übergabe};
+  \node[ap,anchor=north] at (12.6,-3.02) {630 Wartungs-\\konzept};
+  \node[ap,anchor=north] at (14.9,-0.62) {710 Einarbei-\\tung};
+  \node[ap,anchor=north] at (14.9,-1.82) {720\\Schulungen};
+  % Legende
+  \node[krit,text width=1.2cm,minimum height=0.45cm] (lk) at (12.2,-6.1) {};
+  \node[anchor=west,font=\footnotesize] at (lk.east) {kritischer Pfad};
+\end{tikzpicture}
+\caption{Projektstrukturplan mit Teilprojekten und Arbeitspaketen}\label{fig:psp}
+\end{figure}
+
+Vor dem Start bekommt jedes Arbeitspaket eine kurze Beschreibung nach dem Schema der Vorlesung \cite[Folie~6]{wert-pm2}: Ziel, Ergebnisse, Verantwortliche, Aufwand und Termine. Ein Beispiel für Arbeitspaket 440 steht in Anhang~A. In Jira ist jedes Arbeitspaket ein eigenes Konto, auf das das Team seine Stunden bucht.
+
+\subsection{Aufwandsschätzung und Kapazität}
+Am Projektanfang ist eine Schätzung noch sehr ungenau \cite[Folie~21]{wert-pm2}. Ein Modell wie COCOMO~II passt noch nicht, weil wir die Größe des Programms erst mit dem Pflichtenheft abschätzen können. Wir schätzen deshalb in zwei Schritten:
+\begin{enumerate}
+  \item \textbf{Delphi-Methode:} Der Senior-Entwickler, die Anforderungsanalystin, die Technische Leitung und das Risikomanagement schätzen den Aufwand für Anforderungen und Safety-Analyse (Teilprojekt 200) unabhängig voneinander. Große Abweichungen werden besprochen, dann wird neu geschätzt \cite[Folie~22]{wert-pm2}. Ergebnis: 36~Personenmonate.
+  \item \textbf{Prozentsatzmethode:} Erfahrungsgemäß macht dieser Teil etwa 15\,\% des Gesamtaufwands aus \cite[Folie~27]{wert-pm2}. Daraus folgt:
+\end{enumerate}
+\[
+  A_\textrm{gesamt} = \frac{A_\textrm{Anforderungen}}{\textrm{Anteil}} = \frac{36\,\textrm{Personenmonate}}{0{,}15} = 240\,\textrm{Personenmonate}
+\]
+Die Verteilung auf die Bereiche zeigt Tabelle~\ref{tab:aufwand}. Gegenüber dem Beispiel aus der Vorlesung bekommt das Projektmanagement mehr Anteil (20\,\% statt 15\,\%), weil der Kunde ein strenges Controlling hat. Die Anforderungen bekommen weniger (15\,\% statt 25\,\%), weil das Lastenheft schon vorliegt. Zu M1 rechnen wir mit dem echten Aufwand aus der ersten Phase neu hoch.
+
+\begin{table}[H]
+\centering\small
+\caption{Aufwandsverteilung und Kapazität}\label{tab:aufwand}
+\begin{tabularx}{\textwidth}{@{}YL{2.8cm}>{\raggedleft\arraybackslash}p{1.3cm}>{\raggedleft\arraybackslash}p{1.8cm}@{}}
+\toprule
+\kopf Bereich & Arbeitspakete & Anteil & Aufwand\\
+\midrule
+Projektmanagement mit Qualitäts-, Risiko- und Konfigurationsmanagement & \mbox{AP-100} & 20\,\% & 48 PM\\
+Anforderungen und Safety-Analyse (Delphi-Schätzung) & \mbox{AP-200} & 15\,\% & 36 PM\\
+Entwurf und Implementierung & \mbox{AP-300}, \mbox{AP-400} & 30\,\% & 72 PM\\
+Integration, Test und Abnahme & \mbox{AP-500}, \mbox{AP-600} & 35\,\% & 84 PM\\
+\midrule
+\textbf{Summe geschätzt} & & \textbf{100\,\%} & \textbf{240 PM}\\
++ Risikoreserve & -- & & 10 PM\\
+= verfügbare Kapazität (Obergrenze laut Ziel~3) & & & 250 PM\\
++ Schulung und Einarbeitung & \mbox{AP-700} & & ca. 12 PM\\
+= Kapazität des Teams brutto & & & 262 PM\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Die Brutto-Kapazität ergibt sich aus zwölf Personen über 19 Monate und den zwei Quereinsteigern, die ab März 17 Monate dabei sind:
+\[
+  K_\textrm{brutto} = 12 \cdot 19\,\textrm{Personenmonate} + 2 \cdot 17\,\textrm{Personenmonate} = 262\,\textrm{Personenmonate}
+\]
+Ein Personenmonat sind 140~Arbeitsstunden (Urlaub, Feiertage und Krankheit schon abgezogen). Die Reserve von 10~Personenmonaten ist für die größten Risiken gedacht, vor allem ein langsameres, junges Team und einen verspäteten Prototyp \vgl{Risikomanagementplan}{5}. Sie wird keinem Paket fest zugeteilt, damit sie nicht schon am Anfang aufgebraucht wird.
+
+% =====================================================================
+\section{Terminplan}
+Der Terminplan in Abbildung~\ref{fig:gantt} teilt das Projekt in sechs Phasen P1 bis P6, die jeweils mit einem Meilenstein enden. Nach dem Prinzip \enquote{Do it twice} \cite{royce} baut das Team in P2 eine erste Version gegen die Simulation und überarbeitet sie in P3 am echten Prototyp \vgl{Entwicklungsplan}{2}. So kann das Team arbeiten, obwohl die Hardware erst im Juli 2027 kommt.
+
+\begin{figure}[htb]
+\centering
+\begin{ganttchart}[
+  time slot format=isodate, x unit=0.0198cm, y unit title=0.48cm, y unit chart=0.5cm,
+  title height=1, title label font=\footnotesize,
+  bar label font=\footnotesize, milestone label font=\footnotesize,
+  bar height=0.6, bar top shift=0.2,
+  bar/.append style={draw=black,fill=white},
+  vgrid={*{30}{draw=none},*1{black!25},*{27}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{28}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25},*{29}{draw=none},*1{black!25},*{30}{draw=none},*1{black!25}},
+  hgrid={*1{draw=black!12}},
+  milestone/.append style={fill=black,draw=black},
+  milestone height=0.5, milestone top shift=0.25, milestone left shift=-6, milestone right shift=7,
+  milestone inline label anchor=east,
+  milestone inline label node/.style={anchor=west,font=\footnotesize\bfseries,inner sep=1pt},
+  link/.style={-{Stealth[length=1.6mm]},draw=black,thick},
+  ]{2027-01-01}{2028-07-31}
+\gantttitlecalendar{year} \\
+\gantttitle{J}{31}\gantttitle{F}{28}\gantttitle{M}{31}\gantttitle{A}{30}\gantttitle{M}{31}\gantttitle{J}{30}\gantttitle{J}{31}\gantttitle{A}{31}\gantttitle{S}{30}\gantttitle{O}{31}\gantttitle{N}{30}\gantttitle{D}{31}%
+\gantttitle{J}{31}\gantttitle{F}{29}\gantttitle{M}{31}\gantttitle{A}{30}\gantttitle{M}{31}\gantttitle{J}{30}\gantttitle{J}{31}\\
+\ganttmilestone[inline]{M0}{2027-01-04}
+\ganttmilestone[inline]{M1}{2027-03-31}
+\ganttmilestone[inline]{M2}{2027-07-05}
+\ganttmilestone[inline]{M3}{2027-11-30}
+\ganttmilestone[inline]{M4}{2028-02-15}
+\ganttmilestone[inline,milestone inline label anchor=west,milestone inline label node/.append style={anchor=east}]{M5}{2028-07-31}\\
+\ganttbar{P1 Anforderungen}{2027-01-04}{2027-03-31}\\
+\ganttbar{P2 Entwurf, Simulation}{2027-04-01}{2027-07-05}\\
+\ganttbar{P3 Integration Prototyp}{2027-07-06}{2027-10-15}\\
+\ganttbar{P4 Systemtest, Vorführung}{2027-10-16}{2027-11-30}\\
+\ganttbar{P5 Messevorbereitung}{2027-12-01}{2028-02-15}\\
+\ganttbar{P6 Fertigstellung, Abnahme}{2028-02-16}{2028-07-31}\\
+\ganttbar[name=a230,bar/.append style={fill=black!55}]{230 Pflichtenheft}{2027-02-01}{2027-03-31}\\
+\ganttbar[name=a320,bar/.append style={fill=black!55}]{320 Safety-Konzept}{2027-04-01}{2027-05-31}\\
+\ganttbar[name=a440,bar/.append style={fill=black!55}]{440 Safety-Funktionen}{2027-06-01}{2027-10-15}\\
+\ganttbar[name=a530,bar/.append style={fill=black!55}]{530 Hardware-Integration}{2027-07-06}{2027-10-15}\\
+\ganttbar[name=a540,bar/.append style={fill=black!55}]{540 Systemtest}{2027-10-16}{2027-11-30}\\
+\ganttbar{450 Scanner-Anbindung}{2027-04-01}{2027-10-15}\\
+\ganttmilestone[milestone/.append style={fill=white,draw=black}]{Externe Lieferungen}{2027-01-15}
+\ganttmilestone[inline,milestone/.append style={fill=white,draw=black},milestone inline label node/.append style={font=\footnotesize}]{Lastenheft}{2027-01-15}
+\ganttmilestone[inline,milestone inline label anchor=west,milestone/.append style={fill=white,draw=black},milestone inline label node/.append style={font=\footnotesize,anchor=east}]{Prototyp}{2027-07-05}
+\ganttmilestone[inline,milestone/.append style={fill=white,draw=black},milestone inline label node/.append style={font=\footnotesize}]{Scanner-Software}{2027-09-15}
+\ganttlink{a230}{a320}
+\ganttlink{a320}{a440}
+\ganttlink{a440}{a540}
+\ganttlink{a530}{a540}
+\end{ganttchart}
+\caption{Terminplan mit Phasen, Meilensteinen, kritischem Pfad (dunkle Balken) und externen Lieferungen (weiße Rauten)}\label{fig:gantt}
+\end{figure}
+
+Den kritischen Pfad bestimmen wir mit einem Netzplan: Vorwärts- und Rückwärtsrechnung liefern für jeden Vorgang den frühesten und spätesten Termin, die Differenz ist der Puffer \cite[Folie~29--33]{wert-pm2}. Vorgänge ohne Puffer bilden den kritischen Pfad:
+\begin{center}
+Pflichtenheft (230) $\rightarrow$ Safety-Konzept (320) $\rightarrow$ Safety-Funktionen (440)\\ $\rightarrow$ Hardware-Integration (530) $\rightarrow$ Systemtest (540) $\rightarrow$ M3
+\end{center}
+Ohne Pflichtenheft gibt es kein Safety-Konzept, ohne Konzept keine Sicherheitsfunktionen, und testen kann man sie erst an der echten Hardware. Jeder Tag Verzug auf diesem Pfad verschiebt M3. Weil der Senior-Entwickler an drei dieser Pakete mitarbeitet, übernimmt die Technische Leitung die Code-Reviews ohne Safety-Bezug, um ihn zu entlasten.
+
+Puffer gibt es vor allem in P5 (Dezember und Januar), weil dort nur Stabilisierung und Dauerlauf geplant sind, und zwischen dem Ende des Abnahmetests am 14.07.2028 und M5. Die Scanner-Software ist am 15.09.2027 fällig und liegt nicht auf dem kritischen Pfad. Bis dahin testet das Team die Scanner-Anbindung mit simulierten Messdaten.
+
+% =====================================================================
+\section{Personalplan und Qualifizierung}
+\subsection{Team und Kapazität}
+Zum Team gehören die Leitungsrollen Projektleitung, Technische Leitung, Risikomanagement, Konfigurationsmanagement und Qualitätssicherung, außerdem der Senior-Entwickler, die Anforderungsanalystin, drei Junior-Entwickler:innen, zwei Junior-Tester:innen und zwei Quereinsteiger. Die Leitungsrollen außer der Projektleitung arbeiten nur zu einem Teil ihrer Zeit in dieser Rolle und sonst in der Entwicklung oder im Test. Weil nur der Senior-Entwickler Safety-Erfahrung hat, geht es beim Personalplan vor allem darum, Wissen durch Schulungen und feste Paare aus erfahrenen und neuen Leuten weiterzugeben \cite[Folie~9]{wert-pm2}.
+
+Die Auslastung planen wir \emph{termintreu} \cite[Folie~34]{wert-pm2}: Die Termine stehen fest, und Lastspitzen in P3 und P4 fangen die eingearbeiteten Quereinsteiger und die Reserve auf. Eine kapazitätstreue Planung würde Pakete hinter die Messe schieben. Urlaub soll das Team möglichst um den Jahreswechsel in P5 nehmen, wo der Puffer liegt.
+
+\subsection{Quereinsteiger und Mentoring}
+Die beiden Quereinsteiger fangen am 01.03.2027 an. Ab Juli steigt der Aufwand für Integration und Test stark. Wer erst dann kommt, bindet mit seiner Einarbeitung genau die erfahrenen Leute, die dort gebraucht werden. Brooks beschreibt das so: Zusätzliches Personal macht ein verspätetes Projekt noch später \cite{brooks}. Mit dem Start im März bleiben drei Monate Einarbeitung vor M2.
+
+Jede neue Person arbeitet im Tandem mit einer erfahrenen Person. Wichtigstes Tandem ist das im Safety-Modul: Der Senior-Entwickler arbeitet dort mit einer Person aus dem Junior-Team, die damit auch seine Vertretung wird (\mbox{R-01}). Die Quereinsteiger lernen beim Test-Team und beim Konfigurationsmanagement. Die Zeit für die Betreuung ist in Arbeitspaket 710 eingeplant.
+
+\subsection{Schulungsplan}
+Tabelle~\ref{tab:schulung} zeigt die Schulungen \mbox{S-01} bis \mbox{S-05}. Sie verringern die Risiken \mbox{R-01} und \mbox{R-02}. \mbox{S-01} und \mbox{S-02} sind bis M1 abgeschlossen, weil das Team die Safety-Grundlagen \cite{iso13849,iec61508,maschvo} schon für die Gefährdungsanalyse braucht und ab April Code nach der Codierrichtlinie entsteht.
+
+\begin{table}[htb]
+\centering\small
+\caption{Schulungsplan}\label{tab:schulung}
+\begin{tabularx}{\textwidth}{@{}L{0.9cm}YL{4.4cm}L{1.9cm}L{2.0cm}@{}}
+\toprule
+\kopf ID & Schulung & Wer? & Art, Dauer & Fertig bis\\
+\midrule
+\mbox{S-01} & Safety-Grundlagen (ISO 13849, IEC 61508, Maschinenverordnung) & Technische Leitung, Risikomanagement, Anforderungsanalystin, Junior-Entwickler:innen und -Tester:innen & extern, 3 Tage & 31.03.2027\\
+\mbox{S-02} & Codierrichtlinie (MISRA C) und Clean Code & Junior-Entwickler:innen, Konfigurationsmanagement & intern, 2 Tage & 31.03.2027\\
+\mbox{S-03} & Testmethodik (ISTQB Foundation Level) & Junior-Tester:innen, ein Quereinsteiger & extern & 30.06.2027\\
+\mbox{S-04} & Werkzeuge und Prozesse (Git, Jira, Änderungsprozess) & alle; Quereinsteiger im März & intern, 1 Tag & 15.01.2027 / 15.03.2027\\
+\mbox{S-05} & Einarbeitung der Quereinsteiger & beide Quereinsteiger & Tandem & 01.03.--31.05.2027\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Ab Mai 2028 klärt die Projektleitung mit der Linie bei TSX, wie es für jede Person nach dem Projekt weitergeht. So wird niemand vor der Abnahme abgezogen \cite[Folie~31]{wert-pm1}.
+
+% =====================================================================
+\section{Überwachung und Fortschrittsüberprüfung}
+Wir vergleichen regelmäßig Plan und Ist, und zwar getrennt nach Terminen, Aufwand und Sachfortschritt \cite[Folie~14--16]{wert-pm2}. Dafür gibt es wenige feste Termine:
+\begin{itemize}
+  \item \textbf{Wöchentlich} bespricht die Projektleitung im Jour fixe mit dem ganzen Team den Stand der Aufgaben und Probleme.
+  \item \textbf{Alle zwei Wochen} entscheidet der Änderungsausschuss (CCB) über Änderungsanträge.
+  \item \textbf{Monatlich} schickt die Projektleitung dem Kunden einen Statusbericht (Beispiel in Anhang~B).
+  \item \textbf{Zu jedem Meilenstein} gibt es ein Meilenstein-Review mit dem Kunden; ein Lenkungsausschuss mit Kunde und TSX-Leitung entscheidet quartalsweise über größere Probleme.
+\end{itemize}
+
+\textbf{Termine:} Jeden Monat trage ich in eine Meilenstein-Trend-Analyse ein, wann ich die Meilensteine und die externen Lieferungen erwarte. Eine waagerechte Linie heißt, der Termin hält, eine steigende Linie zeigt Verzug. Verschiebt sich ein Meilenstein um mehr als eine Woche, legen wir im Jour fixe eine Maßnahme fest. Bei mehr als drei Wochen greift der Notfallplan: Kann-Anforderungen werden per Änderungsantrag in die Folgeversion verschoben.
+
+\textbf{Aufwand:} Alle buchen ihre Stunden wöchentlich auf die Arbeitspakete. Einmal im Monat vergleiche ich geplanten und tatsächlichen Aufwand und rechne hoch, wo wir am Ende landen. Liegt die Hochrechnung über 250~Personenmonaten, gebe ich das an den Lenkungsausschuss weiter.
+
+\textbf{Sachfortschritt:} Kurze Pakete (bis vier Wochen) zählen erst bei Abnahme als fertig (0/100-Methode), längere beim Start mit 20\,\% und bei Abnahme mit 100\,\% (20/80-Methode).
+
+\textbf{Eigene Idee:} Bei den Safety-Arbeitspaketen 440 und 540 zählt ein Schritt erst, wenn der passende Test bestanden ist. Je Sicherheitsfunktion gibt es fünf Schritte vom Entwurf bis zum Test am Prototyp (Anhang~A).
+
+\textbf{Qualität:} Den Qualitätsstatus übernehme ich unverändert von der Qualitätssicherung, weil sie unabhängig ist \cite[Folie~17]{wert-pm2}. Details stehen im Qualitätsmanagementplan.
+
+\textbf{Planänderungen} gehen als Änderungsantrag an das CCB \vgl{Konfigurationsmanagementplan}{5}, bei Meilensteinen entscheidet der Lenkungsausschuss. Danach kommt eine neue Revision des Plans \cite[Folie~18--19]{wert-pm2}. Zum Abschluss schreibe ich bis M5 einen Abschlussbericht mit Nachkalkulation und Lessons Learned \cite[Folie~29--31]{wert-pm1}.
+
+% =====================================================================
+\section{Schnittstellen und Abgrenzung}
+Dieser Plan regelt, \emph{wann}, \emph{von wem} und \emph{mit welchem Aufwand} gearbeitet wird. Wie die Arbeit gemacht wird, steht in den anderen Plänen: Der Entwicklungsplan beschreibt Vorgehensmodell, Sicherheitsfunktionen und Teststufen T1 bis T5. Der Qualitätsmanagementplan enthält die Qualitätsziele und die Kriterien der Quality Gates. Der Konfigurationsmanagementplan regelt Baselines und Änderungsanträge, und der Risikomanagementplan bewertet die Risiken und beschreibt die Notfallpläne. Nicht in diesem Plan stehen Preis und Vertrag (TSX-Leitung), die Kostenrechnung (Controlling von TSX) und der Zeitplan des Ingenieurbüros (Kunde).
+
+Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Schnittstelle und Liefertermin stimmen wir mit ihr ab.
+
+% =====================================================================
+\clearpage
+\input{../common/verzeichnisse}
+
+\renewcommand{\refname}{Quellenverzeichnis}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Quellenverzeichnis}
+\bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Wertheimer, 2023d]{wert-pm2} Wertheimer, S. (2023d). \emph{Advanced Software Engineering – 3.4 Projektmanagement II} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Royce, 1970]{royce} Royce, W.\,W. (1970). Managing the Development of Large Software Systems. In \emph{Proceedings of IEEE WESCON} (S.~1--9).
+\bibitem[Brooks, 1995]{brooks} Brooks, F.\,P. (1995). \emph{The Mythical Man-Month} (Anniversary Ed.). Addison-Wesley.
+\bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
+\bibitem[IEC 61508-3, 2010]{iec61508} IEC 61508-3:2010. \emph{Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software}. IEC.
+\bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
+\end{thebibliography}
+
+% =====================================================================
+\anhang
+\section{Beschreibung von Arbeitspaket 440}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}Y@{}}
+\toprule
+\kopf Feld & Inhalt\\
+\midrule
+Arbeitspaket & \mbox{AP-440} Safety-Funktionen (Teilprojekt \mbox{AP-400})\\
+Verantwortlich & Senior-Entwickler, im Tandem mit einer Person aus dem Junior-Team\\
+Ziel & \mbox{SF-01} bis \mbox{SF-05} umgesetzt, Test T3 am Prototyp bestanden\\
+Eingaben & Pflichtenheft (\mbox{BL-1}), Safety-Konzept (\mbox{AP-320}), Architektur (\mbox{AP-310})\\
+Ergebnisse & Quellcode Safety-Modul, Testberichte T1 bis T3\\
+Aufwand & 8,0 PM (Senior-Entwickler 3,0, Junior-Entwickler:in 4,5, Technische Leitung 0,5)\\
+Termine & 01.06.2027 bis 15.10.2027, danach \mbox{AP-540} (kritischer Pfad)\\
+Fortschritt & 5 Schritte je Sicherheitsfunktion (Entwurf, Code, T1, T2, T3), zusammen 25\\
+\bottomrule
+\end{tabularx}}
+
+\section{Statusbericht (Beispiel)}
+Bericht Nr.~6 an den Kunden, Stand 30.06.2027; die Ist-Werte sind ausgedacht.
+
+{\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}Y@{}}
+\toprule
+\kopf Abschnitt & Inhalt\\
+\midrule
+Termine & M1 erreicht; M2 (05.07.2027) wieder im Plan nach zwei Wochen Verzug im April; M3 bis M5 unverändert\\
+Aufwand & Plan 64,0 PM, Ist 66,5 PM; Hochrechnung 242,5 PM, unter 250 PM\\
+Sachfortschritt & \mbox{AP-230} und \mbox{AP-320} fertig; \mbox{AP-440}: 10 von 25 Schritten (40\,\%)\\
+Risiken & fünf größte: \mbox{R-04}, \mbox{R-01}, \mbox{R-02}, \mbox{R-07}, \mbox{R-06}\\
+Qualität & laut Qualitätssicherung keine Verstöße gegen MISRA-Pflichtregeln\\
+Nächste Schritte & Prototyp und QG2 am 05.07.2027, Start \mbox{AP-530}\\
+\bottomrule
+\end{tabularx}}
+\end{document}

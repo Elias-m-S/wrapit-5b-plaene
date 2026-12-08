@@ -1,0 +1,299 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../common/wrapit}
+\plantitel{Entwicklungsplan}\plankurz{EP}\rolle{Technische Leitung}\revision{1.0}
+% \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+           0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
+           1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Einführung: Projekt und Rolle}
+\subsection{Das Projekt WrapIt! 4.0}
+Mit dem WrapIt!~4.0 bestellt die Freude \& Partner KG, die mit Büchern und Geschenkartikeln handelt, eine Maschine zum automatischen Einpacken quaderförmiger Geschenke. Der Ablauf hat drei Stationen: Zuerst erfasst ein 3D-Scanner die Abmessungen, dann wird vom Spender eine Papierbahn passender Länge abgezogen und mit einem Messer abgetrennt, zuletzt faltet der Falttisch die Bahn um den Quader und verklebt sie. Bei TSX Software Services programmiert unser Team (Projekt~5b) die Steuerung von Spender, Messer und Falttisch. Ein wichtiger Teil davon sind Sicherheitsfunktionen, damit niemand vom Messer oder von der Falzvorrichtung verletzt wird.
+
+Zwei Zulieferungen entwickeln wir nicht selbst: die Scanner-Software, die ein anderes Team bei TSX baut, und die Mechanik mit Elektronik, die ein Ingenieurbüro im Auftrag des Kunden fertigt. Außerdem nicht beauftragt: eine Schleife auf dem Paket (kommt erst mit Version~2) und Gegenstände, die nicht quaderförmig sind. Das Projekt beginnt am 04.01.2027 (M0). Das Pflichtenheft ist am 31.03.2027 fertig (M1), der Hardware-Prototyp kommt am 05.07.2027 (M2), erste Tests und Vorführungen beim Kunden laufen bis 30.11.2027 (M3). Am 15.02.2028 steht die Messe an (M4, Freeze am 01.02.2028), und am 31.07.2028 wird die fertige Software abgenommen (M5). Für die Entwicklung heißt das: Ein halbes Jahr lang arbeiten wir ohne echte Hardware.
+
+Das Team ist eher unerfahren. Neben den Leitungsrollen (Projektleitung, Risikomanagement, Konfigurationsmanagement, Qualitätssicherung und Technische Leitung) gibt es nur zwei erfahrene Fachleute: den Senior-Entwickler, der bisher als Einziger Erfahrung mit sicherheitskritischer Software mitbringt, und die Anforderungsanalystin, die aus der Unterhaltungselektronik kommt. Hinzu kommen drei Junior-Entwickler:innen und zwei Junior-Tester:innen, die gerade ins Berufsleben starten, ab 01.03.2027 außerdem zwei Quereinsteiger. Der Kunde verlangt ein klassisches Vorgehen mit strengem Controlling, vollständigen Unterlagen und hohen Qualitätsansprüchen.
+
+\subsection{Meine Rolle und Zweck dieses Plans}
+Als Technische Leitung leite ich die Entwicklung. Etwa 30\,\% meiner Zeit gehen in die Leitung, 70\,\% in die Softwarearchitektur. Ich bin verantwortlich für das Vorgehen, die Architektur und die Teststufen. Jeden Donnerstag leite ich die Technikrunde, und alle zwei Wochen stimme ich mich mit dem Scanner-Team und dem Ingenieurbüro über die Schnittstellen ab.
+
+Dieser Entwicklungsplan beschreibt, wie das Team Anforderungen festlegt, die Software entwirft, programmiert, testet und an den Kunden übergibt \cite[Folie~24]{wert-qm}. Er ist einer der fünf Grundpläne eines Projekts \cite[Folie~26]{wert-pm1} und gilt für alle, die in Projekt~5b Software entwickeln oder testen. Die Regeln sind so geschrieben, dass die Qualitätssicherung an den Quality Gates prüfen kann, ob wir uns daran halten.
+
+% =====================================================================
+\section{Vorgehensmodell, Phasen und Rollen}
+\subsection{Wahl des Vorgehensmodells}
+Wir arbeiten nach dem V-Modell, angelehnt an das V-Modell~XT \cite{vmxt}. Im V-Modell steht jedem Entwicklungsschritt auf der linken Seite eine Teststufe auf der rechten Seite gegenüber (Abbildung~\ref{fig:vmodell}). Dafür gibt es drei Gründe:
+\begin{itemize}
+  \item \textbf{Sicherheit:} Für die Sicherheitsfunktionen müssen wir nachweisen, dass jede Anforderung getestet wurde. Genau diesen Aufbau sieht die Maschinennorm für sicherheitsbezogene Software vor \cite{iso13849}.
+  \item \textbf{Kunde:} Der Kunde will ein klassisches Vorgehen mit festen Dokumenten zu festen Terminen.
+  \item \textbf{Team:} Gerade Einsteiger:innen sehen im V-Modell klar, was wann zu tun ist und wogegen ihr Ergebnis geprüft wird.
+\end{itemize}
+Agile Methoden passen hier nicht, weil der Vertrag auf festen Dokumenten beruht und der Sicherheitsnachweis eingefrorene Stände braucht \cite[Folie~26]{wert-qm}. Ein reines Wasserfallmodell wollen wir aber auch nicht. Royce empfiehlt, die Entwicklung zweimal zu durchlaufen (\enquote{Do it twice}), damit Entwurfsfehler früh auffallen \cite{royce}. Das setzen wir um: Im ersten Durchlauf (P2) entsteht die Software gegen eine Simulation, im zweiten (P3) läuft sie auf dem echten Prototyp.
+
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[
+  vb/.style={wibox,text width=4.3cm,minimum height=0.95cm},
+  tr/.style={draw=black,dashed}]
+  % linker Ast
+  \node[vb] (l1) at (2.55,0)    {Lastenheft analysieren\\(P1)};
+  \node[vb] (l2) at (3.05,-1.25) {Pflichtenheft und\\Sicherheitsfunktionen (P1)};
+  \node[vb] (l3) at (3.55,-2.5)  {Architektur und\\Safety-Konzept (P2)};
+  \node[vb] (l4) at (4.05,-3.75) {Moduldesign\\(P2)};
+  % rechter Ast
+  \node[vb] (r1) at (13.45,0)    {T5 Abnahmetest\\(P6)};
+  \node[vb] (r2) at (12.95,-1.25) {T4 Systemtest\\(P4)};
+  \node[vb] (r3) at (12.45,-2.5)  {T2/T3 Integrationstest\\(P2 und P3)};
+  \node[vb] (r4) at (11.95,-3.75) {T1 Modultest\\(ab P2)};
+  % Spitze
+  \node[wibox,text width=5.2cm,minimum height=0.95cm,fill=black!10] (imp) at (8.0,-5.1)
+      {Programmieren in C\\(P2 und P3)};
+  % Verbindungen
+  \foreach \a/\b in {l1/l2,l2/l3,l3/l4}{\draw[wipfeil] (\a.south) -- (\a.south |- \b.north);}
+  \draw[wipfeil] (l4.south) |- (imp.west);
+  \draw[wipfeil] (imp.east) -| (r4.south);
+  \foreach \a/\b in {r4/r3,r3/r2,r2/r1}{\draw[wipfeil] (\a.north) -- (\a.north |- \b.south);}
+  \foreach \a/\b in {l1/r1,l2/r2,l3/r3,l4/r4}{\draw[tr] (\a.east) -- (\b.west);}
+  \node[font=\small,fill=white,inner sep=2pt] at (8.0,0) {wird geprüft durch};
+\end{tikzpicture}
+\caption{V-Modell des Projekts mit den Teststufen T1 bis T5}
+\label{fig:vmodell}
+\end{figure}
+
+\subsection{Phasen}
+Das Projekt hat sechs Phasen. Jede endet mit einem Ergebnis, das wir prüfen können. Die Phasen passen zu den Meilensteinen M1 bis M5 und zum kritischen Pfad \vgl{Zeit-, Meilenstein- und Personalplan}{2}.
+\begin{itemize}
+  \item \textbf{P1 Anforderungen} (04.01.--31.03.2027): Pflichtenheft und Sicherheitsfunktionen, Ende mit M1.
+  \item \textbf{P2 Entwurf und Implementierung} (01.04.--05.07.2027): Architektur, Safety-Konzept und erste Software gegen die Simulation, Ende mit M2.
+  \item \textbf{P3 Integration} (06.07.--15.10.2027): Die Software kommt auf den Prototyp, die Scanner-Software wird eingebunden.
+  \item \textbf{P4 Systemtest} (16.10.--30.11.2027): Test aller Anforderungen und Vorführung beim Kunden, Ende mit M3.
+  \item \textbf{P5 Messe} (01.12.2027--15.02.2028): Vorbereitung der Messe-Variante, Ende mit M4.
+  \item \textbf{P6 Abnahme} (16.02.--31.07.2028): Fertigstellung, Abnahmetest vom 03.--14.07.2028, Ende mit M5.
+\end{itemize}
+Safety-Konzept und Sicherheitsfunktionen liegen auf dem kritischen Pfad. Deshalb arbeitet der Senior-Entwickler zu Beginn von P2 vor allem daran. Nach dem Freeze am 01.02.2028 werden nur noch Fehler behoben, keine neuen Funktionen eingebaut.
+
+\subsection{Rollen und Verantwortlichkeiten}
+Tabelle~\ref{tab:rollen} zeigt, wer bei den wichtigsten Aufgaben verantwortlich ist, wer sie durchführt und wer mitarbeitet. Für jede Aufgabe gibt es genau eine verantwortliche Rolle. Für alle technischen Ergebnisse ist das die Technische Leitung. Reviews und Audits verantwortet die Qualitätssicherung, weil sie unabhängig von der Entwicklung prüfen muss \cite[Folie~14]{wert-pm1}.
+
+
+Die Einsteiger:innen arbeiten in festen Tandems mit einer erfahrenen Person, zum Beispiel ein Junior mit dem Senior-Entwickler am Safety-Modul. So liegt das Wissen über die Sicherheitsfunktionen nicht nur bei ihm (Risiko \mbox{R-01}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Verantwortung für die wichtigsten Entwicklungsaufgaben}
+\label{tab:rollen}
+\begin{tabularx}{\textwidth}{@{}L{2.8cm}L{3.2cm}L{4.1cm}Y@{}}
+\toprule
+\kopf Aufgabe & verantwortlich & führt durch & arbeitet mit\\
+\midrule
+Pflichtenheft & Technische Leitung & Anforderungsanalystin, Risikomanagement & Senior-Entwickler, Test, Qualitätssicherung\\
+Safety-Konzept & Technische Leitung & Senior-Entwickler & Anforderungsanalystin, Risikomanagement, Qualitätssicherung\\
+Architektur & Technische Leitung & Technische Leitung & Senior-Entwickler, Junior-Entwickler:innen\\
+Implementierung & Technische Leitung & Junior-Entwickler:innen, Senior-Entwickler (Safety-Modul) & Konfigurationsmanagement\\
+Modultest T1 & Technische Leitung & Junior-Entwickler:innen & Senior-Entwickler\\
+Tests T2 bis T4 & Technische Leitung & Junior-Tester:innen, Quereinsteiger (Test) & Senior-Entwickler, Anforderungsanalystin, Junior-Entwickler:innen\\
+Reviews und Audits & Qualitätssicherung & Qualitätssicherung & Technische Leitung, Senior-Entwickler\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Spezifikation und Entwurf}
+\subsection{Spezifikation}
+Der Kunde liefert das Lastenheft bis 15.01.2027. Daraus schreiben die Anforderungsanalystin, das Risikomanagement und der Senior-Entwickler bis M1 das Pflichtenheft (Gliederung in Anhang~\ref{anh:pflichtenheft}). Parallel läuft die Gefährdungsanalyse nach der Maschinenverordnung \cite{maschvo}, aus der die Sicherheitsfunktionen folgen. Für jede Anforderung gilt:
+\begin{itemize}
+  \item Sie hat eine eindeutige Nummer (REQ-xxx), eine Priorität (Muss oder Kann) und eine Angabe, wie sie geprüft wird.
+  \item Sie ist so konkret formuliert (Wert, Einheit, Bedingung), dass ein Test eindeutig \enquote{bestanden} oder \enquote{nicht bestanden} ergibt.
+  \item Sie ist in Jira mit ihren Testfällen verknüpft. So können wir zu jeder Zeit zeigen, welche Anforderung getestet ist und welche nicht (Beispiel in Anhang~\ref{anh:trace}).
+\end{itemize}
+Weil die Anforderungsanalystin keine Erfahrung mit Maschinensicherheit hat (\mbox{R-08}), prüft der Senior-Entwickler alle sicherheitsrelevanten Anforderungen vor QG1. Ebenfalls bis M1 liegen die Schnittstellendokumente zur Hardware (ICD-HW) und zum Scanner (ICD-SC) vor.
+
+Tabelle~\ref{tab:sf} zeigt die fünf Sicherheitsfunktionen im aktuellen Stand. Endgültig stehen sie im Pflichtenheft. Wie zuverlässig jede Funktion sein muss (Performance Level nach DIN~EN~ISO~13849-1), ergibt die Gefährdungsanalyse. Die Reaktionszeit der Software von höchstens 10\,ms für \mbox{SF-01} und \mbox{SF-02} (\mbox{QZ-06}) wird mit Baseline~1 bestätigt. Auf diesen Funktionen beruht der Sicherheitsnachweis (Risiko \mbox{R-07}). Jede spätere Änderung an ihnen muss der Änderungsausschuss (CCB) freigeben.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05} (Arbeitsstand)}
+\label{tab:sf}
+\begin{tabularx}{\textwidth}{@{}L{1.3cm}YL{5.0cm}@{}}
+\toprule
+\kopf ID & Sicherheitsfunktion & Reaktion der Software\\
+\midrule
+\mbox{SF-01} & Not-Halt: alle Antriebe sicher stillsetzen & alle Antriebe stoppen, in höchstens 10\,ms\\
+\mbox{SF-02} & Schutzhaube wird im Betrieb geöffnet $\rightarrow$ sofortiger Stopp von Messer und Falzvorrichtung & Messer und Falzvorrichtung stoppen, in höchstens 10\,ms\\
+\mbox{SF-03} & Zuschnitt nur bei geschlossener Haube und plausibler Lage des Geschenks & Messer bleibt gesperrt\\
+\mbox{SF-04} & Scannerdaten prüfen: Maße außerhalb des zulässigen Bereichs $\rightarrow$ kein Zuschnitt & kein Zuschnitt, Meldung an der Bedienoberfläche\\
+\mbox{SF-05} & Wiederanlaufsperre: nach einem Stopp kein selbsttätiger Wiederanlauf & Start erst nach Quittieren und neuem Startbefehl\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Architektur}
+Abbildung~\ref{fig:arch} zeigt den Aufbau der Software. Jeder Baustein ist eine eigene Konfigurationseinheit \vgl{Konfigurationsmanagementplan}{3}. Die Architektur folgt vier einfachen Ideen:
+
+\textbf{Schichten:} Oben liegt die Bedienoberfläche, darunter die Ablaufsteuerung, die den Einpackvorgang Schritt für Schritt als Zustandsautomat steuert. Darunter liegen die Gerätefunktionen für Papierspender, Falttisch und Scanner. Jede Schicht ruft nur die Schicht darunter auf. So kann man jeden Baustein einzeln testen, und ein Tandem kann ihn gut überblicken.
+
+\textbf{Feste Zeitzyklen:} Die Software arbeitet in festen Zeittakten. Das Safety-Modul hat die höchste Priorität, damit Erkennen und Abschalten zusammen sicher unter 10\,ms bleiben.
+
+\textbf{Safety-Modul getrennt vom Rest:} Das Safety-Modul enthält \mbox{SF-01} bis \mbox{SF-05}. Es hat einen eigenen, geschützten Speicherbereich, sodass ein Fehler in einem anderen Baustein es nicht stören kann. Die Ablaufsteuerung darf eine Bewegung nur anfragen, freigeben darf sie nur das Safety-Modul. Dadurch braucht nur dieses Modul die strengsten Prüfungen. Welche Abschaltung zusätzlich direkt in der Hardware passiert, legt das Safety-Konzept (Arbeitspaket~320) bis M2 mit dem Ingenieurbüro fest.
+
+\textbf{Hardware-Abstraktion:} Alle Zugriffe auf Sensoren, Motoren und Scanner laufen über die Hardware-Abstraktion. In P2 ist dahinter die Simulation angeschlossen, ab P3 der echte Prototyp. Die Bausteine darüber bleiben gleich. So können wir ohne Hardware entwickeln und testen, und die Simulation mindert das Risiko \mbox{R-04} (Prototyp kommt zu spät) \vgl{Risikomanagementplan}{5}. Damit die Simulation nicht zu stark von der Hardware abweicht (\mbox{R-05}), gleichen wir sie mit Teil-Hardware ab.
+
+Für die Schleife aus Version~2 lässt die Ablaufsteuerung nach dem Schritt \enquote{Falten und Kleben} Platz für einen weiteren Baustein. Architektur und Safety-Konzept werden zu QG2 geprüft und mit Baseline~2 eingefroren.
+
+\begin{figure}[!tbp]
+\centering
+\begin{tikzpicture}[
+  sw/.style={wibox,minimum height=1.0cm},
+  ext/.style={wigrey,minimum height=1.0cm,text width=4.1cm},
+  lab/.style={font=\small,inner sep=1.5pt}]
+  \node[sw,text width=9.7cm] (ui)  at (5.0,0)    {KE-SW-06 Bedienoberfläche};
+  \node[sw,text width=9.7cm] (abl) at (5.0,-1.5) {KE-SW-01 Ablaufsteuerung};
+  \node[sw,text width=2.7cm] (pap) at (1.6,-3.1) {KE-SW-02\\Papierspender};
+  \node[sw,text width=2.7cm] (fal) at (5.0,-3.1) {KE-SW-03\\Falttisch};
+  \node[sw,text width=2.7cm] (sca) at (8.4,-3.1) {KE-SW-05\\Scanner};
+  \node[sw,text width=3.0cm,minimum height=3.6cm,fill=black!10,very thick] (saf) at (13.6,-1.55)
+      {\textbf{KE-SW-04}\\\textbf{Safety-Modul}\\[2pt]\mbox{SF-01} bis SF-05};
+  \node[sw,text width=15.1cm] (hal) at (7.85,-4.75) {KE-SW-07 Hardware-Abstraktion};
+  \node[ext] (e1) at (2.3,-6.4)  {Simulation (P2)};
+  \node[ext] (e2) at (7.85,-6.4) {Prototyp (ab P3)\\über ICD-HW};
+  \node[ext] (e3) at (13.4,-6.4) {Scanner-Software\\über ICD-SC};
+  \draw[wipfeil,<->] (ui.south) -- (abl.north);
+  \foreach \x in {pap,fal,sca}{\draw[wipfeil,<->] (abl.south -| \x.north) -- (\x.north);}
+  \foreach \x in {pap,fal,sca}{\draw[wipfeil,<->] (\x.south) -- (hal.north -| \x.south);}
+  \draw[wipfeil,<->] (abl.east) -- node[lab,above]{Anfrage} node[lab,below]{Freigabe} (abl.east -| saf.west);
+  \draw[wipfeil] (saf.south) -- node[lab,right]{Stopp} (hal.north -| saf.south);
+  \foreach \x in {e1,e2,e3}{\draw[wipfeil,<->] (\x.north) -- (hal.south -| \x.north);}
+\end{tikzpicture}
+\caption{Aufbau der Steuersoftware aus sieben Konfigurationseinheiten}
+\label{fig:arch}
+\end{figure}
+
+% =====================================================================
+\section{Implementierung}
+Wir programmieren in C. C ist auf Mikrocontrollern üblich, der erzeugte Code ist vorhersagbar, und alle gängigen Prüfwerkzeuge unterstützen die Sprache. Als Codierrichtlinie gilt MISRA C:2012 \cite{misra}, denn für sicherheitsbezogene Software wird eine eingeschränkte Sprachteilmenge mit Richtlinie empfohlen \cite{iec61508}. Die wichtigsten Regeln:
+\begin{itemize}
+  \item Die MISRA-Regeln werden eingehalten. Eine Abweichung ist nur mit schriftlicher Begründung erlaubt, die die Technische Leitung freigibt.
+  \item Kein dynamischer Speicher und keine Rekursion. So bleiben Speicherbedarf und Laufzeit vorhersagbar, und wir können die Reaktionszeit der Sicherheitsfunktionen nachweisen.
+  \item Funktionen sind kurz, haben verständliche Namen und nennen im Kommentar die umgesetzte Anforderung (REQ-xxx).
+\end{itemize}
+Da die Junior-Entwickler:innen verschiedene Programmiersprachen gelernt haben, schulen der Senior-Entwickler und ich die Richtlinie bis 31.03.2027 (Schulung \mbox{S-02}).
+
+Der Code liegt in Git \vgl{Konfigurationsmanagementplan}{4}. Ein Build-Server übersetzt jede Änderung automatisch, prüft sie mit statischer Analyse und führt die Modultests aus. Schlägt eine Prüfung fehl, kann die Änderung nicht übernommen werden. Außerdem schaut sich vor jeder Übernahme eine zweite Person den Code anhand einer Checkliste an (Vier-Augen-Review), in den Tandems meist die erfahrene Person. Code des Safety-Moduls wird zusätzlich in einer Inspektion mit dem Senior-Entwickler geprüft.
+
+% =====================================================================
+\section{Verifikation, Validierung und Abnahme}
+Bei der Verifikation prüfen wir, ob die Software ihre Spezifikation erfüllt (T1 bis T4). Bei der Validierung prüfen wir, ob die Maschine das leistet, was der Kunde wirklich braucht. Das geschieht vor der Messe und im Abnahmetest T5. Tabelle~\ref{tab:test} zeigt die fünf Teststufen. Für Integration und Test sind 35\,\% des Gesamtaufwands eingeplant \cite[Folie~27]{wert-pm2}.
+
+\begin{table}[!tbp]
+\centering\small
+\caption{Teststufen T1 bis T5}
+\label{tab:test}
+\begin{tabularx}{\textwidth}{@{}L{2.5cm}YL{2.1cm}L{4.1cm}L{1.0cm}@{}}
+\toprule
+\kopf Stufe & Was wird geprüft? & Umgebung & Wer testet? & ab\\
+\midrule
+T1 Modultest & einzelne Module, Abdeckung nach \mbox{QZ-04} & Build-Server & Entwickler:in des Moduls & P2\\
+T2 Integrationstest & Zusammenspiel der Module, Scannerdaten simuliert & Simulation (SIL) & Junior-Tester:innen & P2\\
+T3 Hardware-Integration & Software auf dem Prototyp, mit Scanner-Software & Prototyp (HIL) & Junior-Tester:innen, Quereinsteiger, Konfigurationsmanagement & P3\\
+T4 Systemtest & alle Anforderungen, \mbox{SF-01} bis \mbox{SF-05} & Prototyp & Junior-Tester:innen, Quereinsteiger (Test) & P4\\
+T5 Abnahmetest & Abnahmekriterien des Kunden & Maschine beim Kunden & Kunde und Technische Leitung; Qualitätssicherung beobachtet & P6\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Simulation und Prüfstand:} Bis Juli testen wir in der Simulation (Software-in-the-Loop, SIL), danach am Prüfstand mit dem echten Prototyp (Hardware-in-the-Loop, HIL). Dank der Hardware-Abstraktion laufen dieselben Testfälle in beiden Umgebungen. Verhält sich der Prototyp anders als die Simulation, wird auch die Simulation korrigiert (\mbox{R-05}).
+
+\textbf{Eigene Idee: Fehler gezielt einspielen.} Die Simulation bekommt eine Funktion, mit der ein Testfall absichtlich einen Fehler auslöst, zum Beispiel: Haube geht während des Schnitts auf, Not-Halt beim Falten, Scanner liefert falsche oder gar keine Daten. Alle Safety-Testfälle laufen so jede Nacht automatisch mit, und es wird gemessen, wie lange es bis zum Stopp dauert. Geht eine Sicherheitsfunktion durch eine Änderung kaputt, merken wir das am nächsten Morgen und nicht erst beim Systemtest.
+
+\textbf{Unabhängige Safety-Tests:} Den Systemtest T4 führen die Tester:innen durch, nie die Person, die das Modul entwickelt hat. Der Senior-Entwickler beantwortet nur Fragen. So landet derselbe Denkfehler nicht in Code und Test. Vor M3 prüft außerdem ein externer Gutachter das Safety-Konzept und die Tests.
+
+\textbf{Scanner-Software:} Bis zur Lieferung erzeugt die Simulation Scannerdaten nach ICD-SC. Die gelieferte Scanner-Software prüfen wir in T3 mit allen Fehlerfällen aus dem ICD-SC, weil \mbox{SF-04} direkt von diesen Daten abhängt (Risiko \mbox{R-06}).
+
+\textbf{Fehler:} Fehler aus Tests und Reviews meldet das Team in Jira als Problemmeldung (PR). Muss dafür ein freigegebener Baustein geändert werden, wird daraus ein Änderungsantrag. Welche Testabdeckung nötig ist und wann ein Quality Gate bestanden ist, legt die Qualitätssicherung fest \vgl{Qualitätsmanagementplan}{3 und 5}.
+
+\textbf{Abnahme und Wartung:} Aus den Abnahmekriterien im Lastenheft leite ich die Testfälle für T5 ab und stimme sie in P5 mit dem Kunden ab. So läuft der Abnahmetest vom 03.--14.07.2028 nach Kriterien, die beide Seiten kennen. Nach bestandenem T5 und QG5 übergibt TSX die Version~1.0.0 mit Abnahmeprotokoll und allen Unterlagen \cite[Folie~28]{wert-pm1}. Für die Zeit danach gibt es ein Wartungskonzept (Arbeitspaket~630): Fehler werden als Versionen 1.0.x behoben, nach Änderungen am Safety-Modul laufen die Safety-Tests erneut. Neue Funktionen wie die Schleife gehören in die Folgeversion (Version~2).
+
+% =====================================================================
+\section{Überwachung und Fortschrittsüberprüfung}
+Den technischen Fortschritt prüfe ich jede Woche in der Technikrunde am Donnerstag. Dafür nutze ich vier Kennzahlen, die automatisch aus Jira und vom Build-Server kommen:
+\begin{itemize}
+  \item Anteil der Anforderungen der laufenden Phase, die umgesetzt und getestet sind (in \%),
+  \item Anteil bestandener Testfälle je Teststufe (in \%),
+  \item ob der aktuelle Build fehlerfrei durchläuft,
+  \item Zahl der offenen Problemmeldungen, sortiert nach Schwere.
+\end{itemize}
+Die Werte gehen jeden Monat in den Statusbericht der Projektleitung ein. Liegt eine Kennzahl hinter dem Plan, legen wir in der Technikrunde eine Gegenmaßnahme mit Termin fest. Ausgewertet werden Bausteine und Teststufen, nie einzelne Personen; so ist es mit dem Betriebsrat abgestimmt.
+
+Ob wir uns an diesen Plan halten, prüft die Qualitätssicherung unabhängig an jedem Quality Gate. Dafür schaut sie sich Testberichte, Review-Protokolle, die Liste der MISRA-Abweichungen und die Verknüpfung von Anforderungen und Tests an. Der Plan ist erfüllt, wenn zu M3 alle Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05} in T4 bestanden sind und jede Anforderung einen Testfall hat, und wenn zu M5 alle Muss-Anforderungen nachweislich erfüllt sind. Ändert sich das Vorgehen, bekommt dieser Plan eine neue Revision.
+
+% =====================================================================
+\section{Schnittstellen und Abgrenzung}
+Die Grenzen zwischen den Plänen sind nicht immer scharf \cite[Folie~25]{wert-qm}. Deshalb gilt: Dieser Entwicklungsplan legt fest, \emph{wie} wir entwickeln und testen. Welche Qualitätsziele gelten und wie die Nachweise geprüft werden, steht im Qualitätsmanagementplan. Termine, Arbeitspakete, Personal und Schulungen regelt der Zeitplan. Konfigurationseinheiten, Baselines, Problemmeldungen und Änderungsanträge beschreibt der Konfigurationsmanagementplan, Risiken und Notfallpläne der Risikomanagementplan.
+
+Mechanik und Elektronik verantwortet das Ingenieurbüro. Unsere Software greift nur über das ICD-HW darauf zu, Änderungen daran entscheidet das CCB. Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Datenformat, Fehlerfälle und den gemeinsamen Test in T3 stimme ich in den Schnittstellenrunden mit ihr ab.
+
+% =====================================================================
+\clearpage
+\input{../common/verzeichnisse}
+
+\renewcommand{\refname}{Quellenverzeichnis}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Quellenverzeichnis}
+\bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
+\bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
+\bibitem[IEC 61508-3, 2010]{iec61508} IEC 61508-3:2010. \emph{Funktionale Sicherheit sicherheitsbezogener elektrischer/elektronischer/programmierbarer elektronischer Systeme – Teil 3: Anforderungen an Software}. IEC.
+\bibitem[V-Modell XT, 2019]{vmxt} Bundesrepublik Deutschland (2019). \emph{V-Modell XT} (Version 2.3). Beauftragter der Bundesregierung für Informationstechnik.
+\bibitem[MISRA, 2012]{misra} MISRA (2012). \emph{MISRA C:2012 – Guidelines for the Use of the C Language in Critical Systems}. MIRA Ltd.
+\bibitem[Royce, 1970]{royce} Royce, W.\,W. (1970). Managing the Development of Large Software Systems. In \emph{Proceedings of IEEE WESCON} (S.~1--9).
+\bibitem[Wertheimer, 2025]{wert-qm} Wertheimer, S. (2025). \emph{Advanced Software Engineering – 3.3 Qualitätsmanagement} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Wertheimer, 2023d]{wert-pm2} Wertheimer, S. (2023d). \emph{Advanced Software Engineering – 3.4 Projektmanagement II} [Vorlesungsfolien]. DHBW Ravensburg.
+\end{thebibliography}
+
+% =====================================================================
+\anhang
+\section{Gliederung des Pflichtenhefts}
+\label{anh:pflichtenheft}
+Das Pflichtenheft (Arbeitspaket~230) folgt in seiner Gliederung dem Lastenheft (Tabelle~\ref{tab:pflichtenheft}).
+
+\begin{table}[H]
+\centering\small
+\caption{Kapitel des Pflichtenhefts}
+\label{tab:pflichtenheft}
+\begin{tabularx}{\textwidth}{@{}YY@{}}
+\toprule
+\kopf Kapitel 1--4 & Kapitel 5--8\\
+\midrule
+1 Einleitung & 5 Schnittstellen (ICD-HW, ICD-SC)\\
+2 Systemüberblick und Abgrenzung & 6 Weitere Anforderungen (Echtzeit, MISRA)\\
+3 Funktionen & 7 Abnahmekriterien (Grundlage für T5)\\
+4 Sicherheit (\mbox{SF-01} bis \mbox{SF-05}) & 8 Nicht im Lieferumfang (Schleife)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Beispiel: Anforderungen und Testfälle}
+\label{anh:trace}
+Auszug aus Jira mit Beispielwerten, Stand 15.10.2027 (Tabelle~\ref{tab:trace}).
+
+\begin{table}[H]
+\centering\small
+\caption{Verknüpfung von Anforderungen und Testfällen (Beispiel)}
+\label{tab:trace}
+\begin{tabularx}{\textwidth}{@{}L{2.2cm}YL{1.4cm}L{1.5cm}L{3.3cm}@{}}
+\toprule
+\kopf Anforderung & Inhalt & Funktion & Testfall & Ergebnis\\
+\midrule
+REQ-102 & Not-Halt: Stopp in max. 10\,ms & \mbox{SF-01} & TC-402 & bestanden (3,8\,ms)\\
+REQ-110 & Haube offen: Messer und Falzvorrichtung stoppen & \mbox{SF-02} & TC-410 & bestanden\\
+REQ-130 & unzulässige Maße: kein Zuschnitt & \mbox{SF-04} & TC-431 & nicht bestanden, \mbox{PR-0047}\\
+REQ-210 & Papier auf berechnete Länge schneiden & -- & TC-210 & bestanden\\
+\bottomrule
+\end{tabularx}
+\end{table}
+\end{document}

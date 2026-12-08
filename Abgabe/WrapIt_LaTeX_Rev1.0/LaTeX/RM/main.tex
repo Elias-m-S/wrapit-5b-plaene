@@ -1,0 +1,291 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../common/wrapit}
+\plantitel{Risikomanagementplan}\plankurz{RM-Plan}\rolle{Risikomanager:in}\revision{1.0}
+% \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+           0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
+           1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Einführung: Projekt und Rolle}
+\subsection{Das Projekt WrapIt! 4.0}
+Der Kunde, die Freude \& Partner KG, ist ein Händler für Bücher und Geschenkartikel. Sie lässt das WrapIt!~4.0 entwickeln, ein Gerät, das quaderförmige Geschenke selbstständig einpackt: Ein 3D-Scanner vermisst zuerst das Geschenk, ein Spender zieht Geschenkpapier ab, ein Messer schneidet es zu, und ein Falttisch schlägt das Papier um das Geschenk und verklebt es. Den Auftrag hat der Embedded-Software-Dienstleister TSX Software Services. Unser Team ist dort als Projekt~5b für die Steuersoftware von Papierspender, Zuschnitt und Falttisch zuständig. Für das Risikomanagement sind die Sicherheitsfunktionen der heikelste Teil, denn Messer und Falzvorrichtung dürfen niemanden verletzen. Nicht zu unserem Auftrag gehören die Scanner-Software (ein Parallelteam bei TSX), Mechanik und Elektronik (ein Ingenieurbüro im Auftrag des Kunden), die Schleifenfunktion (erst Version~2) und Geschenke, die keine Quader sind. Auf die beiden Zulieferungen haben wir also nur indirekt Einfluss.
+
+Das Projekt beginnt am 04.01.2027 mit dem Kick-off (M0). Am 31.03.2027 soll das Pflichtenheft verabschiedet sein (M1). Am 05.07.2027 übergibt das Ingenieurbüro den Hardware-Prototyp (M2), bis 30.11.2027 folgen erste Tests und Vorführungen beim Kunden (M3). Die Messe am 15.02.2028 (M4) ist fest; die Software dafür wird am 01.02.2028 eingefroren. Mit der Abnahme der finalen Software am 31.07.2028 endet das Projekt (M5). Die größten Unsicherheiten sind also die ersten Monate ohne echte Hardware und ein Messetermin, der sich nicht verschieben lässt.
+
+Auch das Team bringt Risiken mit. Die Leitungsrollen (Projektleitung, Technische Leitung, Konfigurationsmanagement, Qualitätssicherung und ich als Risikomanager:in) sind erfahren besetzt. Im übrigen Team haben aber nur der Senior-Entwickler und die Anforderungsanalystin Berufserfahrung, und Erfahrung mit funktionaler Sicherheit (Safety) hat nur der Senior-Entwickler. Die anderen sieben sind Berufs- oder Quereinsteiger:innen: drei Junior-Entwickler:innen, zwei Junior-Tester:innen und ab 01.03.2027 zwei Quereinsteiger. Weitere erfahrene Leute bekommen wir nicht, weil TSX voll ausgelastet ist. Dazu kommt ein strenger Kunde, der ein klassisch geführtes Projekt mit engem Controlling und sehr hohe Qualität erwartet.
+
+\subsection{Meine Rolle und Zweck dieses Plans}
+Als Risikomanager:in plane und steuere ich das Risikomanagement nach ISO~31000 \cite{iso31000} und berichte an die Projektleitung. Die Projektleitung kann das Risikomanagement als Teil des Projektmanagements an eine eigene Rolle abgeben \cite[Folie~14]{wert-pm1}. Entscheidungen über Geld, Personal und Termine bleiben aber bei der Projektleitung. Ich arbeite zu 20\,\% im Risikomanagement und zu 80\,\% an Anforderungen und Gefährdungsanalyse. Dadurch sehe ich früh, wenn der Sicherheitsnachweis zum Problem wird.
+
+Ein Risiko ist ein mögliches Ereignis, das die Projektziele beeinflusst. Meist ist das eine Gefahr, es kann aber auch eine Chance sein \cite[Folie~3]{wert-rm}. Dieser Plan soll Risiken früh erkennen, bewerten und behandeln, damit vor allem der Messetermin und die Sicherheit der Bedienenden nicht gefährdet sind. Er ist mit den vier anderen Plänen des Projekts abgestimmt: Zeit-, Meilenstein- und Personalplan, Konfigurations- und Änderungsmanagementplan, Entwicklungsplan und Qualitätsmanagementplan.
+
+% =====================================================================
+\Needspace{10\baselineskip}
+\section{Organisation und Prozess}
+\subsection{Verantwortung}
+Ich führe das Risikoregister in Jira, leite das monatliche Risiko-Review und verfolge die Maßnahmen. Jedes Risiko hat genau eine:n \textbf{Risikoeigner:in}. Das ist die Person, die am meisten Einfluss auf die Ursache hat: die Technische Leitung bei Technik und externen Schnittstellen, die Projektleitung bei Personal und Terminen, der Senior-Entwickler beim Sicherheitsnachweis. Die Eigner:innen setzen die Maßnahmen um und melden mir Änderungen sofort. So fühlt sich in einem Team mit vielen Einsteiger:innen niemand \enquote{nicht zuständig}.
+
+Ein neues rotes Risiko melde ich sofort der Projektleitung. Geht eine Maßnahme über deren Befugnis hinaus, etwa bei Vertrag oder Meilensteinen, entscheidet der Lenkungsausschuss. Ein rotes Risiko darf nur der Lenkungsausschuss akzeptieren \cite[Folie~17]{wert-rm}, und bei Verletzungsgefahr niemals.
+
+\subsection{Prozess in vier Schritten}
+Der Prozess hat vier Schritte nach ISO~31000 \cite[Folie~7]{wert-rm}: identifizieren, analysieren, planen und überwachen. Abbildung~\ref{fig:prozess} zeigt die Schritte und ihr Ergebnis.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=8mm and 5mm,
+    schritt/.style={wibox,font=\normalsize,text width=3.1cm,minimum height=1.4cm},
+    ergebnis/.style={wigrey,font=\normalsize,text width=3.1cm,minimum height=1.2cm}]
+  \node[schritt] (e) {\textbf{1 Identifizieren}\\Workshop, Meldungen};
+  \node[schritt,right=of e] (a) {\textbf{2 Analysieren}\\W $\times$ Auswirkung};
+  \node[schritt,right=of a] (p) {\textbf{3 Planen}\\Maßnahme, Notfallplan};
+  \node[schritt,right=of p] (u) {\textbf{4 Überwachen}\\Review, Neubewertung};
+  \node[ergebnis,below=of e] (eo) {Liste der Risiken};
+  \node[ergebnis,below=of a] (ao) {Risikomatrix};
+  \node[ergebnis,below=of p] (po) {Maßnahmen};
+  \node[ergebnis,below=of u] (uo) {aktuelles Register};
+  \draw[wipfeil] (e) -- (a);
+  \draw[wipfeil] (a) -- (p);
+  \draw[wipfeil] (p) -- (u);
+  \foreach \x in {e,a,p,u} \draw[wipfeil,dashed] (\x) -- (\x o);
+  \draw[wipfeil] (u.north) -- ++(0,0.6) -| node[pos=0.25,above]{monatlich und an jedem Meilenstein} (e.north);
+\end{tikzpicture}
+\caption{Risikomanagementprozess im Projekt WrapIt! 4.0}
+\label{fig:prozess}
+\end{figure}
+
+\textbf{Identifizieren.} In der ersten Projektwoche mache ich mit dem ganzen Team einen Risiko-Workshop. Im Brainstorming gehen wir sechs Risikoarten durch \cite[Folie~8]{wert-rm}: finanziell, Termin, Qualität, Unternehmen, Safety und Security. Eine Checkliste mit äußeren Faktoren (Kunde, Lieferanten, Gesetze) und inneren Faktoren (Personal, Werkzeuge, Technik) hilft, nichts zu vergessen \cite[Folie~9]{wert-rm}. Danach kommen neue Risiken aus dem wöchentlichen Jour fixe und aus den Befunden der Qualitätssicherung (siehe Qualitätsmanagementplan). Außerdem sitze ich im Änderungsausschuss (CCB) und bewerte dort bei jedem Änderungsantrag das Risiko (siehe Konfigurationsmanagementplan). Jedes Teammitglied darf selbst ein Risiko in Jira anlegen, denn Einsteiger:innen sprechen Probleme oft zu spät an.
+
+\textbf{Analysieren und Planen.} Jedes Risiko bewerte ich zusammen mit der Eignerin oder dem Eigner nach dem Bewertungsschema (Tabelle~\ref{tab:skalen}), bei Safety-Themen immer mit dem Senior-Entwickler. Für die wichtigsten Risiken legen wir dann Maßnahmen fest.
+
+\textbf{Warum der Prozess immer wieder läuft.} Snowden und Boone \cite{snowden} unterscheiden Situationen, die Fachleute vorab analysieren können (\enquote{kompliziert}), und solche, die man erst im Nachhinein versteht (\enquote{komplex}). Der Ablauf von Zuschnitt und Faltung ist kompliziert. Komplex ist dagegen, wie schnell das junge Team lernt und wie gut die Simulation eine Hardware abbildet, die es erst ab Juli 2027 gibt. Eine einmalige Analyse reicht deshalb nicht. Der Prozess läuft jeden Monat und an jedem Meilenstein neu.
+
+% =====================================================================
+\section{Bewertungsschema}\label{sec:schema}
+Jedes Risiko bekommt eine Wahrscheinlichkeit W (A bis E) und eine Auswirkung (1 bis 5) nach Tabelle~\ref{tab:skalen}. Auf den Folien wird die Auswirkung nur über die Gewinnmarge beschrieben \cite[Folie~15--16]{wert-rm}. Bei uns sind Terminverzug und Verletzungsgefahr oft wichtiger, deshalb habe ich eine Spalte \enquote{Termin / Safety} ergänzt. Passt ein Risiko in mehrere Spalten, zählt die höchste Stufe.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Skalen für Wahrscheinlichkeit und Auswirkung}
+\label{tab:skalen}
+\begin{tabularx}{\textwidth}{@{}L{2.95cm}C{1.5cm}L{2.6cm}L{2.9cm}Y@{}}
+\toprule
+\kopf Wahrscheinlichkeit W & Richtwert & Auswirkung & Geld & Termin / Safety\\
+\midrule
+A beinahe nie & $\approx$\,0\,\% & 1 vernachlässigbar & kein oder minimaler Schaden & weniger als 1 Woche Verzug\\
+B selten & 1\,\% & 2 erheblich & ¼ der Gewinnmarge & 1--2 Wochen Verzug\\
+C manchmal & 10\,\% & 3 bedeutend & ½ der Gewinnmarge & Meilenstein 2--4 Wochen später\\
+D häufig & 20\,\% & 4 kritisch & ganze Gewinnmarge & Meilenstein mehr als 4 Wochen später oder Messe gefährdet\\
+E immer & 100\,\% & 5 katastrophal & Projekt macht Verlust & Verletzungsgefahr oder Sicherheitsnachweis scheitert\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Aus beiden Werten ergibt sich das Gefährdungspotential, wobei A bis E als 1 bis 5 zählen \cite[Folie~10]{wert-rm}:
+\[
+  \text{Gefährdungspotential} = W \times \text{Auswirkung}, \qquad \text{z.\,B. \mbox{R-01}: } C \times 4 = 3 \times 4 = 12
+\]
+Die Werte 1 bis 25 teilen wir in drei Signifikanzstufen ein \cite[Folie~17--18]{wert-rm}. Die Stufen sind wie eine Ampel eingefärbt:
+\begin{itemize}
+  \item \textbf{grün, akzeptabel (1--4):} beobachten;
+  \item \textbf{gelb, ALARP (5--9)}, \enquote{As Low As Reasonably Practicable}: Maßnahme, wenn sie sich wirtschaftlich lohnt;
+  \item \textbf{rot, inakzeptabel (ab 10):} Maßnahme, Notfallplan und Zielbewertung sind Pflicht.
+\end{itemize}
+Die Grenze liegt bei 10, damit ein Risiko mit katastrophaler Auswirkung schon bei seltenem Eintritt (B\,$\times$\,5\,=\,10) rot ist. Eine Verletzung durch das Messer lässt sich nicht mit Geld ausgleichen.
+
+Die Matrix bewertet nur \textbf{Projektrisiken}, also Gefahren für Termine, Kosten und Qualität. Wie gefährlich das Gerät selbst für die Bedienenden ist, bewertet die Gefährdungsanalyse nach DIN EN ISO 13849-1 \cite{iso13849}. Beides hängt aber zusammen: Wenn der Sicherheitsnachweis nicht rechtzeitig fertig wird, ist das ein Projektrisiko (\mbox{R-07}).
+
+% =====================================================================
+\section{Risikoanalyse WrapIt! 4.0}
+Die Erstbewertung vor Projektstart ergibt zwölf Risiken: vier rote, sieben gelbe und ein grünes. Abbildung~\ref{fig:matrix} zeigt sie in der Risikomatrix, Tabelle~\ref{tab:register} listet sie auf. Das Register mit den Maßnahmen steht in Anhang~\ref{anh:register}. Im Workshop bei M0 prüft das Team diese Bewertung.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=2.35cm,y=1.2cm]
+  % Felder: Spalte a = Auswirkung 1..5, Zeile w = Wahrscheinlichkeit 1..5 (A..E)
+  \foreach \w in {1,...,5}{
+    \foreach \a in {1,...,5}{
+      \pgfmathtruncatemacro{\p}{\w*\a}
+      \ifnum\p<5 \def\farbe{wigruen}\else\ifnum\p<10 \def\farbe{wigelb}\else\def\farbe{wirot}\fi\fi
+      \filldraw[fill=\farbe,draw=black,line width=0.4pt] (\a-1,\w-1) rectangle (\a,\w);
+      \node[anchor=north east,font=\footnotesize,inner sep=2pt] at (\a,\w) {\p};
+    }}
+  \foreach \l [count=\i] in {A beinahe nie,B selten,C manchmal,D häufig,E immer}
+    \node[anchor=east] at (0,\i-0.5) {\l};
+  \foreach \l [count=\i] in {1,2,3,4,5}
+    \node[anchor=base] at (\i-0.5,-0.42) {\l};
+  \node[rotate=90,font=\bfseries] at (-1.4,2.5) {Wahrscheinlichkeit W};
+  \node[font=\bfseries] at (2.5,-0.7) {Auswirkung};
+  % Risiken (Feldmitte etwas nach unten, damit die Zahl oben rechts frei bleibt)
+  \tikzset{rid/.style={font=\bfseries,align=center}}
+  \node[rid] at (1.45,3.35) {R-03, R-10};
+  \node[rid] at (2.45,3.35) {R-02};
+  \node[rid] at (2.45,2.35) {R-05, \mbox{R-06}\\R-08};
+  \node[rid] at (3.45,2.35) {R-01\\R-04};
+  \node[rid] at (2.45,1.4) {R-11};
+  \node[rid] at (3.45,1.4) {R-09};
+  \node[rid] at (4.45,1.4) {R-07};
+  \node[rid] at (2.45,0.4) {R-12};
+  % Legende (untereinander, damit nichts überlappt)
+  \begin{scope}[shift={(0,-1.25)}]
+    \foreach \f/\t [count=\i] in {wigruen/{grün, akzeptabel (1--4)},wigelb/{gelb, ALARP (5--9)},wirot/{rot, inakzeptabel (ab 10)}}{
+      \filldraw[fill=\f,draw=black] (0,-0.4*\i+0.08) rectangle (0.18,-0.4*\i+0.32);
+      \node[anchor=west] at (0.2,-0.4*\i+0.2) {\t};
+    }
+  \end{scope}
+\end{tikzpicture}
+\caption{Risikomatrix mit den Risiken \mbox{R-01} bis \mbox{R-12} (Zahl im Feld = W $\times$ Auswirkung)}
+\label{fig:matrix}
+\end{figure}
+
+\begin{table}[!t]
+\centering\small
+\caption{Risikoliste (Kurzfassung)}
+\label{tab:register}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}YC{0.5cm}C{1.0cm}C{1.1cm}L{2.9cm}@{}}
+\toprule
+\kopf ID & Risiko (Ursache $\rightarrow$ Folge) & W & Ausw. & Stufe & Eigner:in\\
+\midrule
+\mbox{R-01} & Nur der Senior-Entwickler kennt sich mit Safety aus $\rightarrow$ fällt er aus, steht die Safety-Arbeit still & C & 4 & \rot{\textbf{12}} & Technische Leitung\\
+\mbox{R-02} & Viele Einsteiger:innen im Team $\rightarrow$ weniger Leistung und mehr Fehler als geplant & D & 3 & \rot{\textbf{12}} & Projektleitung\\
+\mbox{R-03} & Einarbeitung der Quereinsteiger kostet die Erfahrenen Zeit & D & 2 & \gelb{8} & Projektleitung\\
+\mbox{R-04} & Hardware-Prototyp kommt nach dem 05.07.2027 $\rightarrow$ Integration verzögert sich & C & 4 & \rot{\textbf{12}} & Technische Leitung\\
+\mbox{R-05} & Simulation bildet die echte Hardware ungenau ab $\rightarrow$ Nacharbeit ab Juli 2027 & C & 3 & \gelb{9} & Technische Leitung\\
+\mbox{R-06} & Scanner-Software kommt zu spät oder ihre Schnittstelle ändert sich & C & 3 & \gelb{9} & Technische Leitung\\
+\mbox{R-07} & Sicherheitsnachweis (ISO 13849, Maschinenverordnung) scheitert oder verzögert sich & B & 5 & \rot{\textbf{10}} & Senior-Entwickler\\
+\mbox{R-08} & Anforderungsanalystin ohne Safety-Erfahrung $\rightarrow$ Pflichtenheft lückenhaft & C & 3 & \gelb{9} & Risikomanager:in\\
+\mbox{R-09} & Fester Messetermin ist nicht zu halten & B & 4 & \gelb{8} & Projektleitung\\
+\mbox{R-10} & Controlling und Änderungswünsche des Kunden binden Arbeitszeit & D & 2 & \gelb{8} & Projektleitung\\
+\mbox{R-11} & Manipulation der Steuerung über die Service-Schnittstelle & B & 3 & \gelb{6} & Technische Leitung\\
+\mbox{R-12} & Datenverlust im Repository oder in der Testumgebung & A & 3 & \gruen{3} & Konfigurations\-manager:in\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Die vier roten Risiken} brauchen besondere Aufmerksamkeit:
+\begin{itemize}
+  \item \textbf{R-01 Safety-Wissen nur bei einer Person (C/4\,=\,12):} Der Senior-Entwickler trägt Safety-Architektur und Sicherheitsfunktionen allein. Fällt er aus, stehen Safety-Konzept (Arbeitspaket~320) und Umsetzung (Arbeitspaket~440) still, und beide liegen auf dem kritischen Pfad.
+  \item \textbf{R-02 Junges Team (D/3\,=\,12):} Sieben von vierzehn Personen sind Einsteiger:innen. Dass sie langsamer arbeiten, ist fast sicher. Die Reserve fängt aber einige Wochen Verzug auf.
+  \item \textbf{R-04 Hardware kommt zu spät (C/4\,=\,12):} Bis Juli 2027 testen wir nur in der Simulation (SIL), danach am Prüfstand mit echter Hardware (HIL). Das Ingenieurbüro arbeitet für den Kunden, wir können es nicht steuern.
+  \item \textbf{R-07 Sicherheitsnachweis scheitert (B/5\,=\,10):} Ohne Nachweis nach ISO 13849 und Maschinenverordnung \cite{maschvo} darf das Gerät nicht verkauft und nicht ungeschützt auf der Messe gezeigt werden. Das ist selten, weil die Sicherheitsfunktionen bekannte Lösungen sind, hätte aber katastrophale Folgen.
+\end{itemize}
+
+Die gelben Risiken betreffen die Einarbeitung (\mbox{R-03}), bei der neues Personal ein Projekt zuerst bremst \cite{brooks}, die fehlende Hardware (\mbox{R-05}), die Scanner-Software (\mbox{R-06}), das Pflichtenheft (\mbox{R-08}) und den strengen Kunden (\mbox{R-10}). \mbox{R-09} hängt vor allem an \mbox{R-02}, \mbox{R-04} und \mbox{R-07} und wird neu bewertet, sobald sich eines davon ändert.
+
+% =====================================================================
+\section{Maßnahmen und Notfallpläne}\label{sec:massnahmen}
+Für jedes Risiko wählen wir eine der fünf Strategien von Folie~19 \cite{wert-rm}:
+\begin{itemize}
+  \item \textbf{Vermeidung:} Die riskante Tätigkeit fällt weg, z.\,B. keine Schleifenfunktion in Version~1.
+  \item \textbf{Verminderung:} Die Wahrscheinlichkeit sinkt, z.\,B. durch Tandems und Schulungen.
+  \item \textbf{Begrenzung:} Der Schaden wird kleiner, z.\,B. durch Reserve oder eine Messe-Variante.
+  \item \textbf{Überwälzung:} Ein anderer trägt die Folgen, z.\,B. der Kunde bei verspäteter Hardware.
+  \item \textbf{Akzeptanz:} Wir nehmen das Risiko bewusst hin, z.\,B. bei \mbox{R-12}.
+\end{itemize}
+Für die roten Risiken zeigt Tabelle~\ref{tab:massnahmen} Maßnahme, Notfallplan und Zielbewertung. Der Notfallplan legt vorab fest, was im schlimmsten Fall passiert \cite[Folie~11]{wert-rm}. Er hat einen klaren Auslöser, damit im Ernstfall niemand erst diskutieren muss. Die Zielbewertung ist das Restrisiko nach den Maßnahmen, denn ganz verschwindet ein Risiko nie.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Maßnahmen und Notfallpläne für die roten Risiken}
+\label{tab:massnahmen}
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}YL{4.9cm}C{1.5cm}@{}}
+\toprule
+\kopf ID & Strategie und Maßnahme & Notfallplan (Auslöser $\rightarrow$ Reaktion) & Ziel\\
+\midrule
+\mbox{R-01} & Verminderung: Tandem aus Senior-Entwickler und einem Junior-Entwickler, Safety-Wissen schriftlich festhalten, Safety-Schulung \mbox{S-01}. Begrenzung: Rahmenvertrag mit externem Safety-Berater & Senior-Entwickler mehr als 2 Wochen ausgefallen $\rightarrow$ Berater übernimmt die Reviews, Technische Leitung die Safety-Architektur & \gelb{C/2\,=\,6}\\
+\mbox{R-02} & Verminderung: Schulungen \mbox{S-01} bis \mbox{S-05}, Vier-Augen-Review, Tandems. Begrenzung: Risikoreserve von 10 Personenmonaten & mehr als 3 Wochen Verzug $\rightarrow$ Kann-Anforderungen per CR in Version~2 verschieben & \gelb{C/3\,=\,9}\\
+\mbox{R-04} & Überwälzung: Liefertermin und Folgen eines Verzugs im Vertrag mit dem Kunden festhalten. Begrenzung: SIL-Simulation, früh gelieferte Teil-Hardware für den HIL-Prüfstand & Prototyp mehr als 2 Wochen zu spät $\rightarrow$ Integration in Teilsystemen, M3-Vorführung mit Teil-Prototyp (Anhang~\ref{anh:notfall}) & \gelb{B/4\,=\,8}\\
+\mbox{R-07} & Verminderung: Safety-Konzept bis M2 (\mbox{AP-320}), externes Safety-Gutachten vor M3. Begrenzung: Messe-Variante mit Schutzhaube und Demo-Betrieb & Gutachten negativ $\rightarrow$ Messe nur mit Messe-Variante, Korrektur bis M5 & \gelb{A/5\,=\,5}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Die Maßnahmen hängen an den anderen Plänen. Die Risikoreserve von 10 Personenmonaten deckt vor allem \mbox{R-02} und \mbox{R-04} ab; sie und die Schulungen \mbox{S-01} bis \mbox{S-05} sind im Zeitplan eingeplant. Die Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05}, deren Nachweis \mbox{R-07} betrifft, sowie Simulation und Prüfstand legt der Entwicklungsplan fest.
+
+\textbf{Frühwarnzeichen.} Meine eigene Idee für diesen Plan: Jedes rote Risiko bekommt ein Frühwarnzeichen. Es funktioniert wie eine Vorwarnung beim Watchdog, die kommt, bevor der Reset ausgelöst wird. Tritt das Zeichen auf, bewerte ich das Risiko neu und wir bereiten den Notfallplan vor:
+\begin{itemize}
+  \item \mbox{R-01}: Ein Safety-Review wartet länger als eine Woche auf den Senior-Entwickler.
+  \item \mbox{R-02}: Die Meilenstein-Trend-Analyse zeigt mehr als eine Woche Verzug.
+  \item \mbox{R-04}: Das Ingenieurbüro meldet, dass eine Baugruppe später kommt.
+  \item \mbox{R-07}: Das Safety-Konzept ist zum Quality Gate von M2 noch nicht geprüft.
+\end{itemize}
+
+% =====================================================================
+\section{Überwachung und Fortschrittsüberprüfung}\label{sec:ueberwachung}
+In der ersten Woche jedes Monats leite ich das \textbf{Risiko-Review} mit Projektleitung, Technischer Leitung, Senior-Entwickler und Qualitätssicherung. Dort prüfen wir Frühwarnzeichen und Maßnahmen, bewerten alle Risiken neu und nehmen neue auf. Ergebnis ist das aktualisierte Register in Jira. Zusätzlich gibt es an jedem Meilenstein M1 bis M5 ein Review, weil dann neue Informationen vorliegen, zum Beispiel zu M2 die echte Hardware. Die fünf größten Risiken stehen im monatlichen Statusbericht der Projektleitung an den Kunden.
+
+Ob das Risikomanagement wirkt, sehe ich an drei Kennzahlen:
+\begin{itemize}
+  \item \textbf{Anzahl roter Risiken:} Spätestens zu M3 soll kein Risiko mehr rot sein.
+  \item \textbf{Maßnahmen termingerecht umgesetzt:} Ziel sind 100\,\%.
+  \item \textbf{Verbrauch der Risikoreserve:} Wird mehr verbraucht als bis dahin geplant, bewerte ich \mbox{R-02} und \mbox{R-04} neu.
+\end{itemize}
+Die Qualitätssicherung prüft in ihren Audits, ob wir uns an diesen Plan halten. Ich schreibe den Plan an jedem Meilenstein fort und nehme dabei die Erfahrungen aus dem Projekt auf. Weil der Plan zur Baseline~1 gehört, läuft jede neue Revision als Änderungsantrag über das CCB.
+
+% =====================================================================
+\section{Schnittstellen und Abgrenzung}
+Das Risikomanagement erkennt, bewertet und verfolgt Risiken. Es plant keine Termine und Tests und entscheidet nicht über Änderungen. Dafür sind die anderen Pläne da:
+\begin{itemize}
+  \item \textbf{Zeitplan:} Meilensteine, Arbeitspakete, Schulungen und Statusbericht. Ich bewerte die Risiken, der Zeitplan plant die Reserve ein.
+  \item \textbf{Konfigurationsmanagementplan:} Das CCB entscheidet über Änderungsanträge, ich bewerte dort das Risiko. Dort wird auch die Messe-Variante zu \mbox{R-07} geführt.
+  \item \textbf{Entwicklungsplan:} Architektur, Sicherheitsfunktionen und Teststufen. Ich bewerte nur das Risiko, dass ein Nachweis nicht klappt.
+  \item \textbf{Qualitätsmanagementplan:} Die Qualitätssicherung liefert Befunde aus Reviews, Audits und Quality Gates als Risikoquelle.
+\end{itemize}
+Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Liefertermin und gemeinsames Risiko (\mbox{R-06}) stimmen wir mit ihr ab. Beim Ingenieurbüro bewerte ich ebenfalls nur die Folgen für unser Projekt (\mbox{R-04}, \mbox{R-05}).
+
+\clearpage
+\input{../common/verzeichnisse}
+
+\renewcommand{\refname}{Quellenverzeichnis}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Quellenverzeichnis}
+\bibitem[Wertheimer, 2023a]{wert-rm} Wertheimer, S. (2023a). \emph{Advanced Software Engineering – 3.1 Risikomanagement} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Brooks, 1995]{brooks} Brooks, F.\,P. (1995). \emph{The Mythical Man-Month} (Anniversary Ed.). Addison-Wesley.
+\bibitem[Snowden \& Boone, 2007]{snowden} Snowden, D.\,J. \& Boone, M.\,E. (2007). A Leader's Framework for Decision Making. \emph{Harvard Business Review, 85}(11), 68--76.
+\bibitem[ISO 31000, 2018]{iso31000} ISO 31000:2018. \emph{Risikomanagement – Leitlinien}. Beuth.
+\bibitem[DIN EN ISO 13849-1, 2023]{iso13849} DIN EN ISO 13849-1:2023. \emph{Sicherheit von Maschinen – Sicherheitsbezogene Teile von Steuerungen – Teil 1: Allgemeine Gestaltungsleitsätze}. Beuth.
+\bibitem[EU, 2023]{maschvo} Verordnung (EU) 2023/1230 des Europäischen Parlaments und des Rates vom 14.~Juni 2023 über Maschinen. \emph{Amtsblatt der EU}, L~165.
+\end{thebibliography}
+
+% =====================================================================
+\anhang
+\section{Risikoregister}\label{anh:register}
+Erstbewertung vom 13.12.2026, Auszug aus Jira (W = Wahrscheinlichkeit, A = Auswirkung).
+
+{\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}L{0.95cm}YC{0.35cm}C{0.35cm}C{0.9cm}YL{2.75cm}@{}}
+\toprule
+\kopf ID & Risiko & W & A & Stufe & Maßnahme & Verantwortlich\\
+\midrule
+\mbox{R-01} & Safety-Wissen nur beim Senior-Entwickler & C & 4 & \rot{\textbf{12}} & Tandem, Schulung \mbox{S-01}, externer Berater & Technische Leitung\\
+\mbox{R-02} & Viele Einsteiger:innen im Team & D & 3 & \rot{\textbf{12}} & Schulungen, Reviews, 10 Personenmonate Reserve & Projektleitung\\
+\mbox{R-03} & Einarbeitung der Quereinsteiger & D & 2 & \gelb{8} & Tandems, Schulung \mbox{S-05} & Projektleitung\\
+\mbox{R-04} & Hardware-Prototyp verspätet & C & 4 & \rot{\textbf{12}} & Vertrag, Simulation, Teil-Hardware & Technische Leitung\\
+\mbox{R-05} & Simulation ungenau & C & 3 & \gelb{9} & Abgleich mit Teil-Hardware & Technische Leitung\\
+\mbox{R-06} & Scanner-Software zu spät & C & 3 & \gelb{9} & Schnittstelle bis 31.03.2027 festlegen & Technische Leitung\\
+\mbox{R-07} & Sicherheitsnachweis scheitert & B & 5 & \rot{\textbf{10}} & Safety-Konzept bis M2, Gutachten vor M3 & Senior-Entwickler\\
+\mbox{R-08} & Pflichtenheft lückenhaft bei Safety & C & 3 & \gelb{9} & Tandem, Inspektion & Risikomanager:in\\
+\mbox{R-09} & Messetermin nicht zu halten & B & 4 & \gelb{8} & Puffer, Messe-Variante & Projektleitung\\
+\mbox{R-10} & Strenger Kunde bindet Zeit & D & 2 & \gelb{8} & Änderungen nur als CR & Projektleitung\\
+\mbox{R-11} & Manipulation über Service-Schnittstelle & B & 3 & \gelb{6} & Zugriffsschutz & Technische Leitung\\
+\mbox{R-12} & Datenverlust & A & 3 & \gruen{3} & akzeptiert, Datensicherung & Konfigurations\-manager:in\\
+\bottomrule
+\end{tabularx}\par}
+
+\section{Notfallplan R-04}\label{anh:notfall}
+Auslöser: Der Hardware-Prototyp ist zwei Wochen nach M2 (05.07.2027) noch nicht da. Verantwortlich ist die Technische Leitung.
+\begin{itemize}
+  \item Krisenrunde mit Projektleitung, Senior-Entwickler, mir und dem Ingenieurbüro: Welche Teilsysteme sind schon lieferbar?
+  \item Zuerst Not-Halt, Schutzhaube und Messer an den HIL-Prüfstand, der Rest bleibt in der Simulation.
+  \item Die Projektleitung informiert den Kunden; eine M3-Vorführung mit Teil-Prototyp läuft als Änderungsantrag über das CCB.
+  \item Mehraufwand getrennt buchen, bis zur Klärung hilft die Risikoreserve.
+  \item Ende, wenn der ganze Prototyp da ist; danach \mbox{R-04}, \mbox{R-05} und \mbox{R-09} neu bewerten.
+\end{itemize}
+
+\end{document}

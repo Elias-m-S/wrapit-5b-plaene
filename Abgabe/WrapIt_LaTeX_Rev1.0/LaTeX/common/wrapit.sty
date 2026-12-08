@@ -1,0 +1,149 @@
+% =====================================================================
+% wrapit.sty – gemeinsame Vorlage für alle fünf Pläne von Projekt 5b
+% "WrapIt! 4.0" (Advanced Software Engineering II, DHBW Ravensburg)
+% Kompilieren mit XeLaTeX (zweimal, wegen Seitenzahlen/Verweisen)
+% Layoutregeln laut Vorgehen Kap. 5: Arial 11 pt, einfacher
+% Zeilenabstand, 6 pt nach Absatz, "Tabelle x / Abbildung x"
+% =====================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{wrapit}[2026/11/30 Gemeinsame Vorlage Projekt 5b]
+
+% ---------- Sprache, Schrift --------------------------------------------
+\RequirePackage{fontspec}
+\IfFontExistsTF{Arial}{\setmainfont{Arial}}{\setmainfont{Liberation Sans}}% metrisch identisch zu Arial
+\RequirePackage{polyglossia}
+\setdefaultlanguage[spelling=new]{german}
+\RequirePackage[autostyle=true,german=quotes]{csquotes}
+
+% ---------- Seite ----------------------------------------------------------
+\RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,headheight=14pt]{geometry}
+\RequirePackage{setspace}
+\singlespacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}% 6 pt nach Absatz
+
+% ---------- Farben (für alle Pläne gleich) -------------------------------
+\RequirePackage[table]{xcolor}
+\definecolor{wiblau}{HTML}{000000}% schlichtes Design: alles schwarz
+\definecolor{wihellblau}{HTML}{FFFFFF}
+\definecolor{wigrau}{HTML}{F2F2F2}
+\definecolor{widunkelgrau}{HTML}{000000}
+\definecolor{wigruen}{HTML}{9BD58D}% Risikostufen bleiben farbig (Ampel)
+\definecolor{wigelb}{HTML}{FFE066}
+\definecolor{wirot}{HTML}{FF7F7F}
+
+% ---------- Überschriften --------------------------------------------------
+\RequirePackage{titlesec}
+\titleformat{\section}{\normalfont\fontsize{14}{17}\bfseries\color{wiblau}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\fontsize{12}{14}\bfseries\color{wiblau}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+\titlespacing*{\subsubsection}{0pt}{8pt}{2pt}
+
+% ---------- Tabellen, Abbildungen ------------------------------------------
+\RequirePackage{array,tabularx,booktabs,longtable,xltabular,makecell,multirow}
+\RequirePackage{graphicx}
+\RequirePackage[font=small,labelfont=bf,skip=4pt]{caption}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+% Kopfzeile einer Tabelle einheitlich einfärben
+\newcommand{\kopf}{}% Tabellenkopf ohne Farbe
+% Quellenangabe unter Tabellen/Abbildungen
+\newcommand{\quelle}[1]{}% keine Quellenzeile unter Abbildungen/Tabellen
+% Signifikanz-Felder Risiko
+\newcommand{\gruen}[1]{\cellcolor{wigruen}#1}
+\newcommand{\gelb}[1]{\cellcolor{wigelb}#1}
+\newcommand{\rot}[1]{\cellcolor{wirot}#1}
+
+\RequirePackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric,calc,fit,backgrounds,matrix}
+\tikzset{
+  wibox/.style={draw=black,fill=white,rounded corners=2pt,align=center,font=\small,inner sep=4pt},
+  wigrey/.style={draw=black,fill=wigrau,rounded corners=2pt,align=center,font=\small,inner sep=4pt},
+  wipfeil/.style={-{Stealth[length=2mm]},draw=black,thick},
+}
+\RequirePackage{pgfgantt}
+
+% ---------- Listen, Sonstiges ----------------------------------------------
+\RequirePackage{enumitem}
+\setlist{itemsep=1pt,topsep=2pt,parsep=0pt,leftmargin=1.4em}
+\RequirePackage{siunitx}
+\sisetup{locale=DE}
+\RequirePackage{lastpage}
+\RequirePackage{float}
+\RequirePackage{needspace}
+\RequirePackage[hidelinks,bookmarksnumbered]{hyperref}
+
+% ---------- Metadaten des Plans --------------------------------------------
+\newcommand{\plantitel}[1]{\def\@plantitel{#1}}
+\newcommand{\plankurz}[1]{\def\@plankurz{#1}}
+\newcommand{\rolle}[1]{\def\@rolle{#1}}
+\newcommand{\autor}[1]{\def\@autor{#1}}
+\newcommand{\matrikel}[1]{\def\@matrikel{#1}}
+\newcommand{\revision}[1]{\def\@revision{#1}}
+\newcommand{\datum}[1]{\def\@datum{#1}}
+\plantitel{}\plankurz{}\rolle{}\autor{[Name]}\matrikel{[Matrikelnummer]}\revision{1.0}\datum{13.12.2026}
+
+% ---------- Kopf- und Fußzeile ---------------------------------------------
+\RequirePackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{widunkelgrau}Projekt 5b – WrapIt! 4.0}
+\fancyhead[R]{\footnotesize\color{widunkelgrau}\@plantitel{} · Rev. \@revision}
+\fancyfoot[L]{\footnotesize\color{widunkelgrau}\@autor{} · \@rolle}
+\fancyfoot[R]{\footnotesize\color{widunkelgrau}Seite \thepage{} von \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+
+% ---------- Deckblatt -------------------------------------------------------
+% \deckblatt{<Zeilen der Änderungshistorie>}
+\newcommand{\deckblatt}[1]{%
+  \begin{titlepage}
+  \thispagestyle{empty}
+  {\color{wiblau}\rule{\textwidth}{1.5pt}}\par\vspace{4pt}
+  {\large DHBW Ravensburg · (Advanced) Software Engineering II · Dozent: Stefan Wertheimer}\par
+  \vspace{3cm}
+  {\fontsize{16}{20}\selectfont\color{widunkelgrau} Projekt 5b – WrapIt! 4.0}\par\vspace{10pt}
+  {\fontsize{24}{29}\selectfont\bfseries\color{wiblau}\@plantitel}\par\vspace{6pt}
+  {\large Steuersoftware für Papierspender, Zuschnitt und Falttisch}\par
+  \vspace{2cm}
+  \begin{tabular}{@{}L{4.2cm}L{10cm}@{}}
+    Name: & \@autor\\
+    Matrikelnummer: & \@matrikel\\
+    Kurs / Gruppe: & TSA24 · Projekt 5b\\
+    Rolle im Projekt: & \@rolle\\
+    Dokument: & \@plantitel{} (\@plankurz)\\
+    Revision: & \@revision\\
+    Datum: & \@datum\\
+  \end{tabular}
+  \vfill
+  {\bfseries Änderungshistorie}\par\vspace{2pt}
+  \begin{tabularx}{\textwidth}{@{}L{1.4cm}L{2.4cm}Y@{}}
+    \toprule
+    \kopf Rev. & Datum & Änderung\\
+    \midrule
+    #1
+    \bottomrule
+  \end{tabularx}
+  \end{titlepage}
+  \setcounter{page}{2}%
+}
+
+% ---------- Querverweise auf andere Pläne (einheitliche Schreibweise) -----
+\newcommand{\vgl}[2]{(siehe #1)}% Verweis nur auf den Plan, ohne Kapitelnummer
+% Offener Punkt, der erst nach Abstimmung (z. B. mit Gruppe 5a) feststeht:
+% erscheint farbig markiert im PDF, damit er vor der Abgabe auffällt
+\newcommand{\offen}[1]{#1}
+% Anhang-Kapitel: A, B, C ...
+\newcommand{\anhang}{\clearpage\appendix\renewcommand{\thesection}{\Alph{section}}%
+  \section*{Anhang}\addcontentsline{toc}{section}{Anhang}}
+
+% Zitate mit runden Klammern: (Autor, Jahr) statt [Autor, Jahr]
+\renewcommand{\@cite}[2]{(#1\if@tempswa , #2\fi)}
+
+\endinput

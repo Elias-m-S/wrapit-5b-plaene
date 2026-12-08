@@ -1,0 +1,269 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{../common/wrapit}
+\plantitel{Qualitätsmanagementplan}\plankurz{QM-Plan}\rolle{Qualitätssicherungsverantwortliche:r}
+\revision{1.0}
+% \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
+\newcommand{\kaestchen}{{\setlength{\fboxsep}{0pt}\fbox{\rule{0pt}{0.7em}\hspace{0.7em}}}}
+\begin{document}
+\setlength{\emergencystretch}{2em}
+\deckblatt{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
+           0.9 & 09.12.2026 & Rohfassung für das Kreuzreview\\
+           1.0 & 13.12.2026 & Einarbeitung Review, Abgabe\\}
+\tableofcontents
+\clearpage
+
+% =====================================================================
+\section{Einführung: Projekt und Rolle}
+\subsection{Das Projekt WrapIt! 4.0}
+Den Auftrag erteilt ein Buch- und Geschenkartikelhandel, die Freude \& Partner KG. In ihren Läden soll künftig das WrapIt!~4.0 quaderförmige Geschenke ohne Handarbeit verpacken. Zuerst bestimmt ein 3D-Scanner Länge, Breite und Höhe des Objekts. Danach liefert ein Spender das passende Stück Geschenkpapier, das eine Zuschnitteinheit abtrennt. Am Ende faltet der Falttisch das Papier und verklebt es. Aus Sicht der Qualität ist der Kunde anspruchsvoll: Er will ein zuverlässiges Gerät, an dem sich niemand verletzt, und misst unsere Ergebnisse streng an seinen Vorgaben.
+
+Umgesetzt wird die Software bei TSX Software Services, einem Embedded-Dienstleister. Unser Team (Projekt~5b) ist zuständig für die Steuerung von Spender, Zuschnitt und Falttisch. Besonders wichtig sind die fünf Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05}, weil das Messer und die Falzvorrichtung Hände verletzen können. Andere kümmern sich um die Scanner-Software (ein anderes Team im Haus) und um Mechanik und Elektronik (ein Ingenieurbüro, beauftragt vom Kunden). Erst Version~2 bekommt die Schleife, und nur Quader werden verpackt.
+
+Der Zeitrahmen reicht vom Kick-off (M0, 04.01.2027) über das freigegebene Pflichtenheft (M1, 31.03.2027), den gelieferten Hardware-Prototyp (M2, 05.07.2027) und erste Vorführungen beim Kunden (M3, bis 30.11.2027) bis zur Messe (M4, 15.02.2028) und zur Abnahme (M5, 31.07.2028). Unser Team hat wenig Erfahrung. Außer den Leitungsrollen bringen nur zwei Personen Praxis mit, der Senior-Entwickler und die Anforderungsanalystin. Alle anderen sind Berufseinsteiger; ab 01.03.2027 verstärken uns außerdem zwei Quereinsteiger.
+
+\subsection{Meine Rolle und Zweck dieses Plans}
+In diesem Projekt verantworte ich die Qualitätssicherung. 80\,\% meiner Zeit gehen in die Qualitätssicherung, 20\,\% in das Coaching der beiden Junior-Tester:innen bei der Testmethodik. Ich plane und überwache die Qualitätssicherung unabhängig von der Projektleitung und berichte an die Qualitätsmanagement-Beauftragte von TSX. Qualitäts- und Projektmanagement dürfen nicht bei derselben Person liegen \cite[Folie~14]{wert-pm1}, denn wer für Termine verantwortlich ist, spart unter Druck gern bei den Prüfungen.
+
+Dieser Plan soll das strenge Qualitätsverständnis des Kunden messbar machen. Er legt fest, welche Qualitätsziele gelten (\mbox{QZ-01} bis \mbox{QZ-10}), mit welchen Maßnahmen wir sie erreichen und an welchen Quality Gates (QG1 bis QG5) wir prüfen, ob sie erreicht sind.
+
+% =====================================================================
+\section{Qualitätsverständnis und Organisation}
+\subsection{Qualitätsbegriff}
+Wir verwenden die Definition aus der Norm DIN EN ISO~9000 \cite{iso9000}: Qualität ist der \enquote{Grad, in dem ein Satz inhärenter Merkmale eines Objekts Anforderungen erfüllt}. Für das Projekt heißt das: Qualität ist kein Bauchgefühl, sondern wird gemessen. Es zählen nur Eigenschaften der Software selbst, zum Beispiel ihre Reaktionszeit. Die Anforderungen stehen vorher im Lastenheft und im Pflichtenheft fest. Die Qualitätssicherung prüft also neutral, ob die Software diese Anforderungen erfüllt \cite[Folie~6 und 12]{wert-qm}. Crosby nennt das \enquote{conformance to requirements} \cite{crosby}.
+
+\subsection{Einordnung: QM und QS}
+TSX hat ein Qualitätsmanagementsystem nach DIN EN ISO~9001 \cite{iso9001}. Im QM-Handbuch von TSX stehen die Abläufe für alle Projekte, zum Beispiel für Entwicklung, Test und Zulieferungen. Dieser Plan ist der Qualitätsplan für Projekt~5b und wendet das Handbuch auf WrapIt!~4.0 an \cite[Folie~11]{wert-qm}. Dabei unterscheiden wir zwei Ebenen \cite[Folie~13]{wert-qm}:
+\begin{itemize}
+  \item \textbf{Qualitätsmanagement (QM)} ist Aufgabe der Qualitätsmanagement-Beauftragten von TSX. Sie ist für das System im ganzen Unternehmen zuständig, gibt Qualitätsziele vor, führt interne Audits durch und schult die Mitarbeitenden.
+  \item \textbf{Qualitätssicherung (QS)} ist meine Aufgabe im Projekt. Ich setze die Vorgaben im Projekt um, führe Reviews und Audits durch und berate das Team.
+\end{itemize}
+Die QS prüft zwei Dinge \cite[Folie~14]{wert-qm}: das Produkt (Verifikation: \enquote{Erfüllt die Software das Pflichtenheft?}, Validierung: \enquote{Taugt das Gerät beim Kunden für seinen Zweck?}) und den Prozess, also ob das Team die vereinbarten Abläufe einhält.
+
+\subsection{Organisation und Berichtsweg}
+Abbildung~\ref{fig:org} zeigt, wo die Qualitätssicherung in der Organisation steht. Fachlich arbeite ich im Projekt mit, in der Linie berichte ich aber nicht an die Projektleitung, sondern an die Qualitätsmanagement-Beauftragte. Meinen monatlichen QS-Bericht bekommen beide gleichzeitig. So kann ein kritischer Befund nicht zurückgehalten werden, und bei einem Streit über Termine kann ich direkt eskalieren. Im Änderungsausschuss (CCB) bin ich beratendes Mitglied und habe bei Änderungen, die die Sicherheit betreffen, ein Vetorecht.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\normalsize]
+  \node[wibox, font=\normalsize, text width=3.6cm, minimum height=1.0cm] (tsx) at (0,0) {TSX-Leitung};
+  \node[wibox, font=\normalsize, text width=3.6cm, minimum height=1.0cm] (pl)  at (-3.6,-2.0) {Projektleitung};
+  \node[wibox, font=\normalsize, text width=4.2cm, minimum height=1.0cm] (qmb) at (3.6,-2.0) {Qualitätsmanagement-Beauftragte von TSX};
+  \node[wibox, font=\normalsize, text width=3.6cm, minimum height=1.0cm] (team) at (-3.6,-4.4) {Projektteam};
+  \node[wibox, font=\normalsize, text width=4.2cm, minimum height=1.0cm, line width=1.2pt] (qs) at (3.6,-4.4) {\textbf{Qualitätssicherung}\\(meine Rolle)};
+  \draw[wipfeil] (tsx.south) -- ++(0,-0.5) -| (pl.north);
+  \draw[wipfeil] (tsx.south) -- ++(0,-0.5) -| (qmb.north);
+  \draw[wipfeil] (pl) -- (team);
+  \draw[wipfeil] (qmb) -- (qs);
+  \draw[thick, dotted] (qs.west) -- node[below, font=\small] {Reviews, Audits} (team.east);
+  \draw[wipfeil, dashed] (qs.north west) -- node[fill=white, font=\small, inner sep=1pt] {QS-Bericht} (pl.south east);
+\end{tikzpicture}
+\caption{Einordnung der Qualitätssicherung (durchgezogen: Linie, gestrichelt: monatlicher QS-Bericht, gepunktet: Prüfungen im Team)}
+\label{fig:org}
+\end{figure}
+
+% =====================================================================
+\section{Qualitätsziele}
+\label{sec:qz}
+Was den Kunden interessiert, sind meist äußere Eigenschaften wie \enquote{sicher} oder \enquote{zuverlässig}. Diese externen Merkmale lassen sich bei Software kaum direkt messen. Deshalb messen wir interne Merkmale, die eng damit zusammenhängen \cite[Folie~15]{wert-qm}. Ein Beispiel: \enquote{Die Maschine verletzt niemanden} prüfen wir über die Reaktionszeit der Software beim Öffnen der Schutzhaube (\mbox{QZ-06}) und über bestandene Systemtests aller Sicherheitsfunktionen (\mbox{QZ-01}).
+
+Tabelle~\ref{tab:qz} zeigt alle Qualitätsziele. \mbox{QZ-01} bis \mbox{QZ-06} betreffen das Produkt, \mbox{QZ-07} bis \mbox{QZ-10} den Prozess. Prozessziele brauchen wir, weil ein unerfahrenes Team gute Ergebnisse nur dann zuverlässig erreicht, wenn es feste Abläufe einhält. Bei den Sicherheitsfunktionen ist keine Lücke erlaubt, denn schon ein einziger Fehler kann zu einer Verletzung führen.
+
+\begin{table}[!htb]
+\centering
+\caption{Qualitätsziele \mbox{QZ-01} bis QZ-10}\label{tab:qz}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{1.1cm}L{3.2cm}YL{2.4cm}L{2.0cm}@{}}
+\toprule
+\kopf ID & Ziel & Kennzahl & Zielwert & Nachweis bis\\
+\midrule
+\mbox{QZ-01} & Sicherheits\-funktionen verifiziert & Anteil von \mbox{SF-01} bis \mbox{SF-05} mit bestandenem Systemtest T4 & 100\,\% & M3\\
+\mbox{QZ-02} & Anforderungen rückverfolgbar und erfüllt & Anforderungen mit Testfall / Muss-Anforderungen bestanden & 100\,\% / 100\,\% & M3 / M5\\
+\mbox{QZ-03} & Codierrichtlinie eingehalten & Verstöße gegen MISRA-Pflichtregeln & 0 (Abweichungen begründet) & jede Baseline\\
+\mbox{QZ-04} & Testabdeckung & Anweisungen / Zweige; Zweige im Safety-Modul & ≥\,90\,\% / ≥\,80\,\%; 100\,\% & M3\\
+\mbox{QZ-05} & Fehlerfreiheit & offene PR \enquote{kritisch} (M4) bzw. \enquote{kritisch} und \enquote{hoch} (M5) & 0 & M4 / M5\\
+\mbox{QZ-06} & Reaktionszeit Sicherheit & Reaktion der Software auf \mbox{SF-01} und \mbox{SF-02} & ≤\,10\,ms & M3\\
+\midrule
+\mbox{QZ-07} & Reviews durchgeführt & Pflichtenheft, Safety-Konzept und Safety-Code inspiziert; jeder Code mit Review vor dem Merge & 100\,\% & jede Baseline\\
+\mbox{QZ-08} & Dokumente freigegeben & Dokumente der Baseline in Rev.~≥\,1.0 abgelegt & 100\,\% & jede Baseline\\
+\mbox{QZ-09} & Quality Gates termingerecht & Abweichung vom Meilenstein & ≤\,1 Woche & M1--M5\\
+\mbox{QZ-10} & Team geschult & \mbox{S-01} und \mbox{S-02} abgeschlossen; Quereinsteiger: \mbox{S-03} und \mbox{S-05} laut Schulungsplan & 100\,\% & 31.03.2027 / 30.06.2027\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+\mbox{QZ-01} und \mbox{QZ-06} können wir erst nach M2 nachweisen, weil vorher keine Hardware da ist. Die Reaktionszeit für \mbox{QZ-06} misst das Testteam am HIL-Prüfstand; gewertet wird der ungünstigste Messwert. Die Schulungen für \mbox{QZ-10} sind im Personalteil terminiert \vgl{Zeit-, Meilenstein- und Personalplan}{5}.
+
+% =====================================================================
+\section{Qualitätssichernde Maßnahmen}
+\label{sec:massnahmen}
+Nach Crosby ist Vorbeugen besser als Aussortieren \cite{crosby}. Deshalb gibt es zwei Arten von Maßnahmen: Konstruktive Maßnahmen sollen verhindern, dass Fehler überhaupt entstehen. Analytische Maßnahmen sollen die Fehler, die trotzdem entstehen, möglichst früh finden.
+
+\subsection{Konstruktive Maßnahmen}
+\begin{itemize}
+  \item \textbf{Codierrichtlinie:} Sie basiert auf MISRA~C:2012. Ein Werkzeug zur statischen Analyse prüft sie bei jedem Build automatisch.
+  \item \textbf{Vorlagen und Checklisten:} Bis zum Kick-off stelle ich Vorlagen für Pflichtenheft, Testspezifikation und Review-Protokoll bereit, dazu eine Checkliste für jede Art von Review.
+  \item \textbf{Schulungen und Tandems:} Die Schulungen \mbox{S-01} bis \mbox{S-05} und die Tandems aus erfahrener und neuer Person bringen das junge Team auf den nötigen Stand.
+\end{itemize}
+Diese Maßnahmen sind bei uns besonders wichtig. Ein Team aus Einsteigern macht am Anfang mehr Fehler, und erfahrene Leute können wir nicht nachholen. Jeder Fehler, der gar nicht erst entsteht, entlastet den Senior-Entwickler und die Technische Leitung.
+
+\subsection{Analytische Maßnahmen: Reviews und Audits}
+Tabelle~\ref{tab:reviews} zeigt die analytischen Maßnahmen im Überblick. Wie gründlich wir prüfen, hängt vom Risiko ab. Die aufwendige Inspektion setzen wir nur dort ein, wo ein übersehener Fehler die Sicherheit gefährdet: beim Pflichtenheft, beim Safety-Konzept und beim Safety-Code. Für den übrigen Code reicht ein Vier-Augen-Review. So bleibt der Aufwand für das Team tragbar.
+
+\begin{table}[htbp]
+\centering
+\caption{Analytische Maßnahmen im Projekt}\label{tab:reviews}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{3.0cm}YL{4.6cm}@{}}
+\toprule
+\kopf Maßnahme & Was und wann & Wer\\
+\midrule
+Inspektion & Pflichtenheft vor \mbox{BL-1}, Safety-Konzept vor \mbox{BL-2}, Safety-Code vor jedem Merge & ich (Moderation), Autor, 2--3 Gutachter, darunter der Senior-Entwickler\\
+Walkthrough & Architektur und Testspezifikation vor \mbox{BL-2} & Autor stellt vor; Technische Leitung, Senior-Entwickler, Qualitätssicherung\\
+Vier-Augen-Review & jeder übrige Code vor dem Merge & eine zweite Person, möglichst aus dem Tandem\\
+Tests T1--T5 & vom Modultest bis zum Abnahmetest beim Kunden & Testteam führt durch, ich prüfe die Nachweise\\
+Prozessaudit & einmal pro Quartal: Hält das Team die Projektpläne ein? & ich, mit Stichproben und Gesprächen\\
+Konfigurations\-audit & vor jeder Baseline \mbox{BL-1} bis \mbox{BL-5} & ich, mit dem Konfigurationsmanagement\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Bei einer Inspektion bereiten sich die Gutachter mit der Checkliste vor, in der Sitzung werden die Befunde gesammelt. Das Protokoll führt ein Junior-Tester oder Quereinsteiger, damit die Neuen typische Fehler kennenlernen (Beispiel in Anhang~\ref{anh:review}).
+
+Was ein Konfigurationsaudit prüft, legt das Konfigurationsmanagement fest; die Qualitätssicherung führt es unabhängig durch \vgl{Konfigurationsmanagementplan}{6}.
+
+\subsection{Prüfung der V\&V-Nachweise}
+Die Teststufen T1 bis T5 sind bereits festgelegt \vgl{Entwicklungsplan}{5}. Die Tests führt das Testteam durch, ich bewerte die Ergebnisse. Vor jedem Quality Gate prüfe ich in Stichproben, ob jeder Testfall mit einer Anforderung verknüpft ist (\mbox{QZ-02}) und ob beim Systemtest T4 niemand sein eigenes Modul getestet hat. Beim Abnahmetest T5 bin ich als Beobachter dabei.
+
+\textbf{Eigene Idee: Fehlereinpflanzung.} Vor QG2 und QG3 baue ich auf einem eigenen Zweig, der nie in die Software übernommen wird, etwa zehn typische Fehler in das Safety-Modul ein, zum Beispiel einen vertauschten Vergleich bei der Abfrage der Schutzhaube. Die Tests T1 und T2 müssen jeden dieser Fehler finden, sonst ergänzt das Testteam die Testfälle. So sehen wir, ob eine hohe Testabdeckung auch wirklich Fehler aufdeckt.
+
+% =====================================================================
+\Needspace{10\baselineskip}
+\section{Quality Gates und Lieferantenqualität}
+\label{sec:qg}
+\subsection{Quality Gates}
+Die Quality Gates liegen auf den Meilensteinen M1 bis M5 \vgl{Zeitplan}{2}. Eine Ausnahme ist QG4: Es liegt auf dem Messe-Freeze am 01.02.2028, damit bis zur Messe zwei Wochen für Aufbau und Probelauf bleiben. Nach dem Freeze werden nur noch Fehler behoben, keine neuen Funktionen eingebaut. Tabelle~\ref{tab:qg} nennt die Kriterien der Gates. Ein bestandenes Gate ist gleichzeitig das Abnahmekriterium des Meilensteins. Erst danach wird die Baseline eingefroren und freigegeben.
+
+\begin{table}[htbp]
+\centering
+\caption{Quality Gates QG1 bis QG5}\label{tab:qg}
+{\small
+\begin{tabularx}{\textwidth}{@{}L{1.0cm}L{2.7cm}Y@{}}
+\toprule
+\kopf Gate & Zeitpunkt & Kriterien (Auszug)\\
+\midrule
+QG1 & M1, 31.03.2027 & Pflichtenheft Rev.~1.0 inspiziert; Gefährdungsanalyse abgeschlossen und \mbox{SF-01} bis \mbox{SF-05} spezifiziert; ICD-HW und ICD-SC freigegeben; \mbox{QZ-10} für \mbox{S-01} und \mbox{S-02} erfüllt; Audit \mbox{BL-1} bestanden\\
+QG2 & M2, 05.07.2027 & Safety-Konzept inspiziert, Architektur im Walkthrough geprüft; Software 0.3.0: T1 und T2 der Basismodule bestanden; \mbox{QZ-03} und \mbox{QZ-10} (Quereinsteiger) erfüllt; Simulationsumgebung unter Konfigurationsmanagement\\
+QG3 & M3, 30.11.2027 & Software 0.8.0: T3 und T4 des Hauptablaufs bestanden; \mbox{QZ-01}, \mbox{QZ-02} (Testfälle), \mbox{QZ-04} und \mbox{QZ-06} erfüllt\\
+QG4 & Freeze, 01.02.2028 & Messe-Variante 0.9.0: Sicherheitsfunktionen validiert, Dauerlauf 8\,h ohne Störung, \mbox{QZ-05} (kritisch) erfüllt\\
+QG5 & M5, 31.07.2028 & Software 1.0.0: T5 bestanden; alle QZ erfüllt; Sicherheitsnachweis vollständig; funktionales und physisches Audit \mbox{BL-5} bestanden\\
+\bottomrule
+\end{tabularx}}
+\end{table}
+
+Vor jedem Gate schicke ich die Checkliste des Gates an die Verantwortlichen (Beispiel für QG1 in Anhang~\ref{anh:qg1}), und sie legen ihre Nachweise ab. Im Meilenstein-Review mit dem Kunden gehen wir die Ergebnisse durch, und ich entscheide über das Gate. Es gibt drei mögliche Ergebnisse:
+\begin{itemize}
+  \item \textbf{bestanden:} Alle Kriterien sind erfüllt, die Baseline wird freigegeben.
+  \item \textbf{bedingt bestanden:} Einzelne Punkte ohne Sicherheitsbezug sind noch offen. Ich lege Auflagen mit Termin fest und prüfe sie im nächsten QS-Bericht.
+  \item \textbf{nicht bestanden:} Der Meilenstein ist nicht erreicht. Die Projektleitung plant die Nacharbeit, danach wiederhole ich das Gate.
+\end{itemize}
+Kriterien zu den Sicherheitsfunktionen können nie nur bedingt bestanden werden, auch nicht unter Termindruck vor der Messe.
+
+\subsection{Lieferantenqualität}
+\label{sec:lieferanten}
+Zulieferungen sind nach ISO~9001 ein eigener Prozess \cite[Folie~11]{wert-qm}. Zwei Lieferungen wirken direkt auf unsere Software.
+
+\textbf{Scanner-Software.} Die Scanner-Software ist eine externe Lieferung. Wir nehmen sie beim Integrationstest T3 mit einer Eingangsprüfung ab: Datenformat nach dem Schnittstellendokument ICD-SC und, weil \mbox{SF-04} auf plausible Scannerdaten angewiesen ist, auch Werte außerhalb des erlaubten Bereichs. Besteht eine Lieferung nicht, geht sie mit einem PR zurück und wird nicht eingebaut.
+
+\textbf{Hardware-Prototyp.} Das Ingenieurbüro arbeitet im Auftrag des Kunden. Deshalb vereinbaren wir die Eingangsprüfung über den Kunden. Bei der Übergabe am 05.07.2027 prüfen wir, ob der Prototyp dem Schnittstellendokument ICD-HW entspricht und ob die Sicherheitssignale (Not-Halt, Haubenkontakt) richtig ankommen. Abweichungen meldet die Projektleitung dem Kunden.
+
+% =====================================================================
+\section{Überwachung und Fortschrittsüberprüfung}
+\label{sec:ueberwachung}
+\textbf{QS-Bericht.} Zu Beginn jedes Monats schreibe ich den QS-Bericht und schicke ihn an die Projektleitung und an die Qualitätsmanagement-Beauftragte. Er zeigt für jedes fällige Qualitätsziel, ob es erreicht ist (Soll-Ist-Vergleich), dazu offene Befunde, offene PR und offene Auflagen aus den Gates. Alle Zahlen gelten für das ganze Team, nie für einzelne Personen. Der Qualitätsteil im Statusbericht an den Kunden stammt aus diesem Bericht.
+
+\textbf{Eskalation.} Wird ein Qualitätsziel verfehlt, melde ich das als Risiko an das Risikomanagement \vgl{Risikomanagementplan}{2}. Ist die Abweichung bis zum nächsten QS-Bericht nicht behoben, eskaliere ich an die Qualitätsmanagement-Beauftragte. Abweichungen bei den Sicherheitsfunktionen eskaliere ich sofort, denn hier gilt Crosbys Grundsatz \enquote{Zero Defects} \cite{crosby}.
+
+\textbf{Verbesserung.} Die Qualitätssicherung arbeitet nach dem PDCA-Zyklus (Abbildung~\ref{fig:pdca}) \cite[Folie~22]{wert-qm}. Nach jedem Meilenstein halte ich mit dem Team eine kurze Runde \enquote{Lessons Learned} ab. Häufige Fehler aus Reviews kommen in die Checklisten.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[font=\normalsize]
+  \node[wibox, font=\normalsize, text width=5.4cm, minimum height=1.3cm] (p) at (0,0)     {\textbf{Plan}\\Ziele, Gate-Kriterien\\und Prüfungen festlegen};
+  \node[wibox, font=\normalsize, text width=5.4cm, minimum height=1.3cm] (d) at (7.2,0)   {\textbf{Do}\\Reviews, Audits und\\Tests durchführen};
+  \node[wibox, font=\normalsize, text width=5.4cm, minimum height=1.3cm] (c) at (7.2,-2.6) {\textbf{Check}\\QS-Bericht und\\Quality Gates auswerten};
+  \node[wibox, font=\normalsize, text width=5.4cm, minimum height=1.3cm] (a) at (0,-2.6)  {\textbf{Act}\\Maßnahmen umsetzen,\\Checklisten und Plan anpassen};
+  \draw[wipfeil] (p) -- (d);
+  \draw[wipfeil] (d) -- (c);
+  \draw[wipfeil] (c) -- (a);
+  \draw[wipfeil] (a) -- (p);
+\end{tikzpicture}
+\caption{PDCA-Zyklus der Qualitätssicherung im Projekt}
+\label{fig:pdca}
+\end{figure}
+
+\textbf{Prüfung dieses Plans.} Ob der Plan selbst eingehalten wird, zeigt der QS-Bericht: Wurden alle geplanten Reviews und Audits durchgeführt, und lagen die Gates im Termin (\mbox{QZ-09})? Zusätzlich prüft die Qualitätsmanagement-Beauftragte die Qualitätssicherung einmal im Jahr in einem internen Audit. Nach jedem Gate überarbeite ich den Plan und gebe die neue Revision über einen Änderungsantrag frei.
+
+% =====================================================================
+\section{Schnittstellen und Abgrenzung}
+Der Qualitätsmanagementplan legt fest, \emph{was} erreicht werden muss und \emph{wann} es geprüft wird. \emph{Wie} entwickelt und getestet wird, steht im Entwicklungsplan: Vorgehen, Sicherheitsfunktionen, Codierrichtlinie und die Teststufen T1 bis T5. Das Testteam testet, die Qualitätssicherung prüft die Nachweise. So bewertet niemand seine eigene Arbeit.
+
+Der Zeit-, Meilenstein- und Personalplan enthält die Meilensteine, die Schulungen \mbox{S-01} bis \mbox{S-05} und den Statusbericht an den Kunden. Der Konfigurationsmanagementplan regelt die Baselines, die PR mit Schweregrad und den Inhalt der Konfigurationsaudits. Der Risikomanagementplan bewertet Qualitätsabweichungen als Risiko und führt Qualitätsrisiken wie \mbox{R-02} (Team mit vielen Einsteigern) und \mbox{R-08} (lückenhaftes Pflichtenheft).
+
+Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; welche Qualitätsnachweise sie mitliefert und wie die Eingangsprüfung abläuft, stimmen wir mit ihr ab.
+
+% =====================================================================
+\clearpage
+\input{../common/verzeichnisse}
+
+\renewcommand{\refname}{Quellenverzeichnis}
+\begin{thebibliography}{99}
+\addcontentsline{toc}{section}{Quellenverzeichnis}
+\bibitem[Crosby, 1979]{crosby} Crosby, P.\,B. (1979). \emph{Quality is Free}. McGraw-Hill.
+\bibitem[DIN EN ISO 9000, 2015]{iso9000} DIN EN ISO 9000:2015. \emph{Qualitätsmanagementsysteme – Grundlagen und Begriffe}. Beuth.
+\bibitem[DIN EN ISO 9001, 2015]{iso9001} DIN EN ISO 9001:2015. \emph{Qualitätsmanagementsysteme – Anforderungen}. Beuth.
+\bibitem[Wertheimer, 2025]{wert-qm} Wertheimer, S. (2025). \emph{Advanced Software Engineering – 3.3 Qualitätsmanagement} [Vorlesungsfolien]. DHBW Ravensburg.
+\bibitem[Wertheimer, 2023c]{wert-pm1} Wertheimer, S. (2023c). \emph{Advanced Software Engineering – 3.4 Projektmanagement I} [Vorlesungsfolien]. DHBW Ravensburg.
+\end{thebibliography}
+
+% =====================================================================
+\anhang
+\section{Review-Protokoll: Inspektion Pflichtenheft}
+\label{anh:review}
+\textbf{Prüfgegenstand:} Pflichtenheft Rev.~0.9 \quad \textbf{Inspektion:} 16.03.2027
+
+{\raggedright\textbf{Beteiligte:} Qualitätssicherung (Moderation), Anforderungsanalystin (Autorin), Senior-Entwickler (Gutachter), Quereinsteiger (Protokoll)\par}
+
+{\small
+\begin{xltabular}{\textwidth}{@{}L{0.7cm}YL{1.6cm}L{4.0cm}@{}}
+\caption{Befunde der Inspektion des Pflichtenhefts (Auszug)}\label{tab:befunde}\\
+\toprule
+\kopf Nr. & Befund & Schwere\-grad & Maßnahme\\
+\midrule
+1 & \mbox{SF-02}: Reaktionszeit beim Öffnen der Schutzhaube fehlt & kritisch & ≤\,10\,ms ergänzen (\mbox{QZ-06})\\
+2 & \mbox{SF-04}: erlaubter Maßbereich der Scannerdaten fehlt & hoch & Bereich aus ICD-SC ergänzen\\
+3 & vier Anforderungen ohne ID & mittel & IDs vergeben (\mbox{QZ-02})\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Entscheidung:} Nachinspektion von Befund 1 und 2 am 23.03.2027, danach Freigabe als Rev.~1.0.
+
+\section{Checkliste Quality Gate QG1}
+\label{anh:qg1}
+{\small
+\begin{xltabular}{\textwidth}{@{}L{0.7cm}YL{3.6cm}L{2.2cm}@{}}
+\caption{Checkliste QG1 (M1, 31.03.2027)}\label{tab:qg1}\\
+\toprule
+\kopf Nr. & Kriterium & verantwortlich & erfüllt\\
+\midrule
+1 & Pflichtenheft Rev.~1.0 inspiziert (\mbox{QZ-07}) & Anforderungsanalystin & \kaestchen~ja \kaestchen~nein\\
+2 & Gefährdungsanalyse fertig, \mbox{SF-01} bis \mbox{SF-05} spezifiziert & Senior-Entwickler & \kaestchen~ja \kaestchen~nein\\
+3 & ICD-HW und ICD-SC freigegeben & Technische Leitung & \kaestchen~ja \kaestchen~nein\\
+4 & Schulungen \mbox{S-01} und \mbox{S-02} abgeschlossen (\mbox{QZ-10}) & Projektleitung & \kaestchen~ja \kaestchen~nein\\
+5 & Konfigurationsaudit \mbox{BL-1} bestanden (\mbox{QZ-08}) & Qualitätssicherung & \kaestchen~ja \kaestchen~nein\\
+\bottomrule
+\end{xltabular}}
+
+\textbf{Ergebnis:} \kaestchen~bestanden \quad \kaestchen~bedingt bestanden \quad \kaestchen~nicht bestanden\\[6pt]
+Datum, Unterschrift Qualitätssicherung: \rule{5cm}{0.4pt}
+
+\end{document}
