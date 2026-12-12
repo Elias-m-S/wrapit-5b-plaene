@@ -1,5 +1,5 @@
 % Konfigurations- und Änderungsmanagementplan (KM) – Inhalt des Plans. Kompiliert wird über km.tex (zweimal xelatex km.tex).
-\plantitel{Konfigurations- und Änderungsmanagementplan}\plankurz{KM-Plan}\rolle{Konfigurationsmanager:in}\revision{1.0}
+\plantitel{Konfigurations- und Änderungsmanagementplan}\plankurz{KM-Plan}\rolle{Konfigurationsmanager}\revision{1.0}
 % \autor{} und \matrikel{} bleiben Platzhalter – die Person trägt sie selbst ein
 \setlength{\emergencystretch}{3em}
 \planbeginn{0.1 & 03.12.2026 & Gliederung und Tabellen aus Projektbasis Rev.~1.0\\
@@ -16,7 +16,7 @@ Für das Konfigurationsmanagement ist wichtig, dass nicht alles von uns kommt: D
 Unser Team ist klein und zum großen Teil neu im Beruf. Neben den Leitungsrollen haben nur der Senior-Entwickler und die Anforderungsanalystin Berufserfahrung, an einem Safety-Projekt hat nur der Senior-Entwickler gearbeitet. Drei Junior-Entwickler:innen und zwei Junior-Tester:innen sind Berufseinsteiger:innen, zwei Quereinsteiger kommen am 01.03.2027 dazu. Der Kunde arbeitet nach klassischem Projektmanagement, will die üblichen Dokumente sehen und prüft genau. Für mich folgt daraus: Die Regeln im Konfigurationsmanagement müssen einfach sein, sonst hält sie unter Termindruck niemand ein.
 
 \subsection{Meine Rolle und Zweck dieses Plans}
-Ich bin im Projekt Konfigurationsmanager:in. Ich führe das Konfigurationsmanagement nach ISO~10007 \cite{iso10007} und schreibe das Protokoll im Änderungsausschuss. Dafür habe ich 30\,\% meiner Arbeitszeit, in der restlichen Zeit arbeite ich in Build und Integration mit.
+Ich bin im Projekt Konfigurationsmanager. Ich führe das Konfigurationsmanagement nach ISO~10007 \cite{iso10007} und schreibe das Protokoll im Änderungsausschuss. Dafür habe ich 30\,\% meiner Arbeitszeit, in der restlichen Zeit arbeite ich in Build und Integration mit.
 
 Dieser Plan legt fest, wie wir jeden Stand der Software, der Dokumente und der Test\-umgebung eindeutig kennzeichnen, jederzeit wiederherstellen und nur kontrolliert ändern. Das ist vor allem wegen der Sicherheit wichtig. Der Sicherheitsnachweis für Zuschnitt und Falttisch gilt nur für genau den Softwarestand, der geprüft wurde \cite{iec61508}. Wissen wir nicht sicher, welcher Stand auf dem Gerät läuft, ist der Nachweis nichts wert.
 
@@ -110,7 +110,7 @@ Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das 
 \end{itemize}
 Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person und einem erfolgreichen automatischen Build. In jeder Commit-Nachricht steht die Nummer des Änderungsantrags oder der Problemmeldung, damit man später sieht, warum etwas geändert wurde. Der Zweig main enthält nur geprüfte Baseline-Stände.
 
-\textbf{Konfigurationsliste.} Für jede Baseline führe ich eine Konfigurationsliste. Sie nennt für jede Konfigurationseinheit den Stand, den Ablageort, das Safety-Kennzeichen und die Änderungen seit der letzten Baseline. Eine Buchführung, die erst später eingeführt wird, macht sehr viel Arbeit \cite[Folie~12]{wert-km}. Deshalb sind Git, Jira und die Dokumentenablage bis zum 15.01.2027 eingerichtet. Am selben Tag halte ich die Werkzeugschulung \mbox{S-04} für das Team, die Quereinsteiger bekommen sie im März 2027.
+\textbf{Konfigurationsliste.} Für jede Baseline führe ich eine Konfigurationsliste. Sie nennt für jede Konfigurationseinheit den Stand, den Ablageort, das Safety-Kennzeichen und die Änderungen seit der letzten Baseline. Eine Buchführung, die erst später eingeführt wird, macht sehr viel Arbeit \cite[Folie~12]{wert-km}. Deshalb sind Git, Jira und die Dokumentenablage bis zum 15.01.2027 eingerichtet. Am selben Tag halte ich die Werkzeugschulung \mbox{S-04} für das Team, die Quereinsteiger bekommen sie am 15.03.2027.
 
 \textbf{Versionierung.} Für die Software nutzen wir Semantic Versioning \cite{semver}. Bis zur Abnahme bleibt die erste Zahl bei 0, mit der Abnahme wird daraus 1.0.0. Die mittlere Zahl steigt bei neuen Funktionen, die letzte nur bei Fehlerbehebungen. Die Variante steht hinter einem Pluszeichen, zum Beispiel 0.9.0+messe. Serien- und Messe-Variante entstehen aus demselben Quellcode und unterscheiden sich nur im Parametersatz: Es gibt einen für die Serie und einen für die Messe. So müssen wir jeden Fehler nur einmal beheben.
 
@@ -241,3 +241,8 @@ Status & abgeschlossen am 25.06.2027, enthalten in \mbox{BL-2}\\
 \bottomrule
 \end{tabularx}
 \end{table}
+
+\section{Nutzung von KI-Werkzeugen}
+\textbf{Claude (Anthropic), Chat:} Recherche und Prüfung. Ich habe damit die Aufgabenstellung zusammengefasst und die Pläne der Gruppen 5a und 5b auf Widersprüche geprüft (Termine, CCB, \mbox{CR-0012}, Quellen).
+
+\textbf{Claude Code (Anthropic):} formale Prüfung des fertigen Plans. Außerdem hat das Werkzeug Name und Matrikelnummer eingetragen, die Rollenbezeichnung und das Datum von \mbox{S-04} nach meiner Vorgabe angepasst und diesen Abschnitt im Entwurf formuliert.
