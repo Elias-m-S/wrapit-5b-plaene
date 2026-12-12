@@ -13,20 +13,40 @@ Die Freude \& Partner KG handelt mit Büchern und Geschenkartikeln. Sie lässt b
 
 Für das Konfigurationsmanagement ist wichtig, dass nicht alles von uns kommt: Die Scanner-Software entwickelt ein anderes Team bei TSX, Mechanik und Elektronik liefert ein Ingenieurbüro, das der Kunde beauftragt hat. Außerdem wird es zwei Ausprägungen unserer Software geben, eine für die Serie und eine für die Messe. Die Schleife kommt erst mit Version~2, und das Gerät verpackt nur Quader. Wann wir Stände einfrieren, geben die Meilensteine vor: M0 Kick-off am 04.01.2027, M1 Pflichtenheft am 31.03.2027, M2 Übergabe des Hardware-Prototyps am 05.07.2027, M3 erste Tests und Vorführungen beim Kunden am 30.11.2027, M4 Messe am 15.02.2028 (Freeze am 01.02.2028) und M5 Abnahme der finalen Software am 31.07.2028.
 
-Unser Team ist klein und zum großen Teil neu im Beruf. Neben den Leitungsrollen haben nur der Senior-Entwickler und die Anforderungsanalystin Berufserfahrung, an einem Safety-Projekt hat nur der Senior-Entwickler gearbeitet. Drei Junior-Entwickler:innen und zwei Junior-Tester:innen sind Berufseinsteiger:innen, zwei Quereinsteiger kommen am 01.03.2027 dazu. Der Kunde arbeitet nach klassischem Projektmanagement, will die üblichen Dokumente sehen und prüft genau. Für mich folgt daraus: Die Regeln im Konfigurationsmanagement müssen einfach sein, sonst hält sie unter Termindruck niemand ein.
+Unser Team ist klein und zum großen Teil neu im Beruf. Neben den Leitungsrollen haben nur der Senior-Entwickler und die Anforderungsanalystin Berufserfahrung, an einem Safety-Projekt hat nur der Senior-Entwickler gearbeitet. Drei Junior-Entwickler und zwei Junior-Tester sind Berufseinsteiger, zwei Quereinsteiger kommen am 01.03.2027 dazu. Der Kunde arbeitet nach klassischem Projektmanagement, will die üblichen Dokumente sehen und prüft genau. Für mich folgt daraus: Die Regeln im Konfigurationsmanagement müssen einfach sein, sonst hält sie unter Termindruck niemand ein.
 
 \subsection{Meine Rolle und Zweck dieses Plans}
-Ich bin im Projekt Konfigurationsmanager. Ich führe das Konfigurationsmanagement nach ISO~10007 \cite{iso10007} und schreibe das Protokoll im Änderungsausschuss. Dafür habe ich 30\,\% meiner Arbeitszeit, in der restlichen Zeit arbeite ich in Build und Integration mit.
+Ich bin im Projekt Konfigurationsmanager. Ich führe das Konfigurationsmanagement nach ISO~10007 \cite{iso10007} und schreibe das Protokoll im Änderungsausschuss. Dafür habe ich 30\,\% meiner Arbeitszeit (Arbeitspaket~140), in der restlichen Zeit arbeite ich in Build und Integration mit.
 
 Dieser Plan legt fest, wie wir jeden Stand der Software, der Dokumente und der Test\-umgebung eindeutig kennzeichnen, jederzeit wiederherstellen und nur kontrolliert ändern. Das ist vor allem wegen der Sicherheit wichtig. Der Sicherheitsnachweis für Zuschnitt und Falttisch gilt nur für genau den Softwarestand, der geprüft wurde \cite{iec61508}. Wissen wir nicht sicher, welcher Stand auf dem Gerät läuft, ist der Nachweis nichts wert.
 
+\textbf{Ausgangszustand und Problemfelder.} Stand Dezember 2026 sind Git, Jira und die Dokumentenablage noch nicht eingerichtet, es gibt keine Konfigurationsliste, und niemand im Team hat Erfahrung im Konfigurationsmanagement. Wichtige Stände kommen außerdem von außen: das Lastenheft vom Kunden, das ICD-HW vom Ingenieurbüro und die Scanner-Software erst mit Release R2 von Gruppe~5a. Tabelle~\ref{tab:probleme} zeigt die Problemfelder, die sich daraus ergeben, und wo dieser Plan sie adressiert.
+
+\begin{table}[htbp]
+\centering
+\caption{Problemfelder und Maßnahmen in diesem Plan}
+\label{tab:probleme}
+\begin{tabularx}{\textwidth}{@{}L{6.2cm}Y@{}}
+\toprule
+\kopf Problemfeld & Maßnahme in diesem Plan (Kapitel)\\
+\midrule
+unerfahrenes Team & einfache Regeln, Schulung \mbox{S-04}, Vertretung (Kap.~2, 4)\\
+Safety-Nachweis gilt nur für den geprüften Stand & Safety-Kennzeichen, Änderungsklassen, Audits (Kap.~3, 5, 6)\\
+Zulieferungen (Prototyp, Scanner-Software) & eigene KE, Eingangsprüfung, Scanner-Stub (Kap.~3, 7)\\
+zwei Varianten Serie und Messe & ein Quellcode, zwei Parametersätze (Kap.~4)\\
+Messetermin fest & Freeze, Sonderfreigabe (Kap.~5)\\
+Fehler werden zu spät gemeldet & Auswertung nur je KE (Kap.~6)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 % =====================================================================
 \section{Organisation und Begriffe}
-Das Konfigurationsmanagement besteht aus vier Aufgaben \cite[Folie~10]{wert-km}: Konfigurationseinheiten festlegen (Identifizierung), ihre Stände festhalten (Buchführung), Änderungen steuern (Überwachung) und regelmäßig prüfen (Audit). Die folgenden Kapitel sind in dieser Reihenfolge aufgebaut.
+Das Konfigurationsmanagement besteht aus vier Aufgaben \cite[Folie~10]{wert-km}: Konfigurationseinheiten festlegen (Identifizierung), ihre Stände festhalten (Buchführung), Änderungen steuern (Überwachung) und regelmäßig prüfen (Audit). Die Kapitel~3 bis~5 behandeln die ersten drei Aufgaben in dieser Reihenfolge, die Audits stehen in Kapitel~6 bei der Fortschrittsüberprüfung.
 
-\textbf{Verantwortung.} Ich pflege die Konfigurationsliste, betreue Git, Jira und die Dokumentenablage und erstelle die Baselines. Jede Konfigurationseinheit hat außerdem eine verantwortliche Person, die Änderungen daran fachlich bewertet. Bei einem Software-Baustein ist das die Person, die ihn entwickelt, bei Safety-Dokumenten der Senior-Entwickler.
+\textbf{Verantwortung.} Ich pflege die Konfigurationsliste, betreue Git, Jira und die Dokumentenablage und erstelle die Baselines. Jede Konfigurationseinheit hat außerdem eine verantwortliche Person, die Änderungen daran fachlich bewertet. Bei einem Software-Baustein ist das die Person, die ihn entwickelt, bei Safety-Dokumenten der Senior-Entwickler. Ab März arbeitet einer der Quereinsteiger bei mir mit \vgl{Zeit-, Meilenstein- und Personalplan}{5} und wird meine Vertretung, damit das Konfigurationsmanagement nicht an einer Person hängt.
 
-\textbf{Änderungsausschuss.} Über Änderungen entscheidet der Änderungsausschuss (Change Control Board, CCB). Er trifft sich alle zwei Wochen am Mittwoch. Den Vorsitz hat die Projektleitung, ich schreibe das Protokoll. Weitere Mitglieder sind die Technische Leitung, der Senior-Entwickler und das Risikomanagement. Die Qualitätssicherung berät und kann bei Safety-Themen ein Veto einlegen. Bei Bedarf kommen der Kunde, das Scanner-Team oder das Ingenieurbüro dazu.
+\textbf{Änderungsausschuss.} Über Änderungen entscheidet der Änderungsausschuss (Change Control Board, CCB). Er trifft sich alle zwei Wochen am Mittwoch. Den Vorsitz hat die Projektleitung, ich schreibe das Protokoll. Weitere Mitglieder sind die Technische Leitung, der Senior-Entwickler und das Risikomanagement. Die Qualitätssicherung berät und kann bei Safety-Themen ein Veto einlegen. Bei Bedarf kommen der Kunde oder das Ingenieurbüro dazu. Bei Themen zum ICD-SC vertritt der Product Owner von Gruppe~5a das Scanner-Team.
 
 \textbf{Begriffe.} Version, Revision und Variante werden oft verwechselt, deshalb muss jedes Projekt sie selbst festlegen \cite[Folie~4]{wert-km}. Tabelle~\ref{tab:begriffe} gilt für alle fünf Pläne. Wichtig ist der Unterschied zwischen Variante und Folgeversion: Die Messe-Variante existiert parallel zur Serien-Variante, Version~2 mit Schleife ist dagegen ein späteres eigenes Projekt. Die Messe-Variante ist außerdem der Notfallplan zum Risiko \mbox{R-07}, falls der Sicherheitsnachweis nicht rechtzeitig fertig wird \vgl{Risikomanagementplan}{5}.
 
@@ -50,7 +70,7 @@ Folgeversion & spätere Weiterentwicklung, keine Variante & WrapIt! Version~2 mi
 \section{Konfigurationsidentifizierung}
 Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das im Konfigurationsmanagement als Einheit behandelt wird \cite[Folie~3]{wert-km}. Wir legen die Konfigurationseinheiten so fest, dass jede für sich geändert, getestet und geliefert werden kann. Bei der Software ist deshalb jeder der sieben Architekturbausteine genau eine Konfigurationseinheit \vgl{Entwicklungsplan}{3}. Einzelne Quelldateien brauchen keine eigene Einheit, weil Git ihren Verlauf ohnehin festhält.
 
-\textbf{Nummernschema.} Jede Konfigurationseinheit bekommt eine feste ID aus einem gemeinsamen Präfix, einem Typ und einer laufenden Nummer. Der Typ zeigt die Art der Einheit: DOC für Dokumente, SW für Software-Bausteine, DAT für Parametersätze, ENV für die Entwicklungs- und Testumgebung, HW für Hardware und EXT für zugelieferte Software. Eine vergebene ID wird nie neu vergeben. Ein bestimmter Stand ergibt sich aus ID und Version oder Revision, zum Beispiel das Safety-Modul in Version~0.3.0.
+\textbf{Nummernschema.} Jede Konfigurationseinheit bekommt eine feste ID aus dem gemeinsamen Präfix KE, einem Typ und einer laufenden Nummer, zum Beispiel KE-SW-04 für das Safety-Modul. Der Typ zeigt die Art der Einheit: DOC für Dokumente, SW für Software-Bausteine, DAT für Parametersätze, ENV für die Entwicklungs- und Testumgebung, HW für Hardware und EXT für zugelieferte Software. Eine vergebene ID wird nie neu vergeben. Ein bestimmter Stand ergibt sich aus ID und Version oder Revision, zum Beispiel KE-SW-04 in Version~0.3.0.
 
 \textbf{Produktbaum.} Abbildung~\ref{fig:produktbaum} zeigt den Produktbaum mit den wichtigsten Konfigurationseinheiten und ihren IDs. Auch die Testumgebung gehört dazu, denn eine geänderte Compiler-Einstellung oder eine geänderte Simulation kann Testergebnisse verfälschen \cite[Folie~15]{wert-km}. Bis Juli 2027 testen wir nur gegen die Simulation, danach am Prototyp. Nur wenn beide unter Konfigurationsmanagement stehen, können wir später klären, ob ein Fehler aus der Software oder aus der Testumgebung kommt.
 
@@ -64,9 +84,9 @@ Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das 
   \node[grp] (g1) at (0.5,-0.9) {Dokumente};
   \node[lst] (l1) at ($(g1.north east)+(0.25,0)$) {%
     \begin{tabular}{@{}L{5.4cm}L{4.9cm}@{}}
-    01 Lastenheft & 05 ICD-HW (Hardware)\\
-    02 Pflichtenheft & \textbf{06 ICD-SC (Scanner)}\\
-    \textbf{04 Safety-Konzept} & \textbf{10 Safety-Nachweis}\\
+    DOC-01 Lastenheft & DOC-05 ICD-HW (Hardware)\\
+    DOC-02 Pflichtenheft & \textbf{DOC-06 ICD-SC (Scanner)}\\
+    \textbf{DOC-04 Safety-Konzept} & \textbf{DOC-10 Safety-Nachweis}\\
     \multicolumn{2}{@{}l@{}}{weitere: Architektur, Pläne, Testdokumente}
     \end{tabular}};
   \node[grp] (g2) at ($(l1.south -| g1.west)+(0,-0.3)$) {Software und Daten};
@@ -81,8 +101,8 @@ Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das 
   \node[grp] (g3) at ($(l2.south -| g1.west)+(0,-0.3)$) {Umgebung};
   \node[lst] (l3) at ($(g3.north east)+(0.25,0)$) {%
     \begin{tabular}{@{}L{5.4cm}L{4.9cm}@{}}
-    \textbf{ENV-01 Compiler und Build} & ENV-03 SIL-Simulation\\
-    \multicolumn{2}{@{}l@{}}{ENV-04 HIL-Prüfstand (ab Juli 2027)}
+    \textbf{ENV-01 Compiler und Build} & ENV-02 Scanner-Stub (5a)\\
+    ENV-03 SIL-Simulation & ENV-04 HIL-Prüfstand
     \end{tabular}};
   \node[grp] (g4) at ($(l3.south -| g1.west)+(0,-0.3)$) {Hardware und Zulieferung};
   \node[lst] (l4) at ($(g4.north east)+(0.25,0)$) {%
@@ -97,7 +117,7 @@ Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das 
 
 \textbf{Sicherheitsrelevante Konfigurationseinheiten.} Die fett gedruckten Einheiten wirken direkt auf die Sicherheitsfunktionen \mbox{SF-01} bis \mbox{SF-05} und bekommen in der Konfigurationsliste ein Safety-Kennzeichen. Dazu zählen auch Einheiten ohne eigene Sicherheitslogik, zum Beispiel die Parametersätze mit den Grenzwerten oder der Compiler, der das Safety-Modul übersetzt. Änderungen an ihnen werden immer im CCB entschieden.
 
-\textbf{Gelieferte Konfigurationseinheiten.} Das Lastenheft, das Schnittstellendokument zur Hardware (ICD-HW), der Prototyp und die Scanner-Software kommen nicht von uns. Sie bekommen trotzdem eine ID, weil unsere Baselines auf genau diesen Ständen aufbauen. Ich erfasse den gelieferten Stand mit der Kennung des Lieferanten und ändere ihn nicht.
+\textbf{Gelieferte Konfigurationseinheiten.} Das Lastenheft, das Schnittstellendokument zur Hardware (ICD-HW), der Prototyp und die Scanner-Software kommen nicht von uns. Sie bekommen trotzdem eine ID, weil unsere Baselines auf genau diesen Ständen aufbauen. Ich erfasse den gelieferten Stand mit der Kennung des Lieferanten und ändere ihn nicht. Die Scanner-Software liefert Gruppe~5a als Release, zuerst R2 am 15.09.2027. In die Konfigurationsliste kommt ein Release erst, wenn es die Eingangsprüfung bei T3 bestanden hat \vgl{Qualitätsmanagementplan}{6}. Bis dahin testen wir gegen einen Scanner-Stub von 5a, der als ENV-02 zur Testumgebung gehört.
 
 % =====================================================================
 \section{Verwaltung, Baselines, Releases}
@@ -110,11 +130,11 @@ Eine Konfigurationseinheit ist ein Teil aus Hardware, Software oder beidem, das 
 \end{itemize}
 Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person und einem erfolgreichen automatischen Build. In jeder Commit-Nachricht steht die Nummer des Änderungsantrags oder der Problemmeldung, damit man später sieht, warum etwas geändert wurde. Der Zweig main enthält nur geprüfte Baseline-Stände.
 
-\textbf{Konfigurationsliste.} Für jede Baseline führe ich eine Konfigurationsliste. Sie nennt für jede Konfigurationseinheit den Stand, den Ablageort, das Safety-Kennzeichen und die Änderungen seit der letzten Baseline. Eine Buchführung, die erst später eingeführt wird, macht sehr viel Arbeit \cite[Folie~12]{wert-km}. Deshalb sind Git, Jira und die Dokumentenablage bis zum 15.01.2027 eingerichtet. Am selben Tag halte ich die Werkzeugschulung \mbox{S-04} für das Team, die Quereinsteiger bekommen sie am 15.03.2027.
+\textbf{Konfigurationsliste.} Für jede Baseline führe ich eine Konfigurationsliste. Sie nennt für jede Konfigurationseinheit den Stand, den Ablageort, das Safety-Kennzeichen und die Änderungen seit der letzten Baseline (Beispiel in Anhang~\ref{anh:konfliste}). Eine Buchführung, die erst später eingeführt wird, macht sehr viel Arbeit \cite[Folie~12]{wert-km}. Deshalb sind Git, Jira und die Dokumentenablage bis zum 15.01.2027 eingerichtet. Am selben Tag halte ich die Werkzeugschulung \mbox{S-04} für das Team, die Quereinsteiger bekommen sie am 15.03.2027.
 
 \textbf{Versionierung.} Für die Software nutzen wir Semantic Versioning \cite{semver}. Bis zur Abnahme bleibt die erste Zahl bei 0, mit der Abnahme wird daraus 1.0.0. Die mittlere Zahl steigt bei neuen Funktionen, die letzte nur bei Fehlerbehebungen. Die Variante steht hinter einem Pluszeichen, zum Beispiel 0.9.0+messe. Serien- und Messe-Variante entstehen aus demselben Quellcode und unterscheiden sich nur im Parametersatz: Es gibt einen für die Serie und einen für die Messe. So müssen wir jeden Fehler nur einmal beheben.
 
-\textbf{Baselines.} Eine Baseline ist ein eingefrorener, geprüfter Stand. Zu jedem Meilenstein M1 bis M5 friere ich eine Baseline ein, Tabelle~\ref{tab:baselines} zeigt Inhalt und Software-Version. Dazu gehört immer auch die Umgebung im gültigen Stand. Freigegeben wird die Baseline erst, wenn das Quality Gate bestanden ist \vgl{Qualitätsmanagementplan}{5}. Eine zusätzliche Baseline gibt es bei jeder Lieferung an den Kunden und bei jedem Wechsel von Hardware oder Werkzeugen \cite[Folie~29]{wert-km}.
+\textbf{Baselines.} Eine Baseline ist ein eingefrorener, geprüfter Stand. Zu jedem Meilenstein M1 bis M5 friere ich eine Baseline ein (\mbox{BL-4} am Messe-Freeze), Tabelle~\ref{tab:baselines} zeigt Inhalt und Software-Version. Dazu gehört immer auch die Umgebung im gültigen Stand. Freigegeben wird die Baseline erst, wenn das Quality Gate bestanden ist \vgl{Qualitätsmanagementplan}{5}. Eine zusätzliche Baseline gibt es bei jeder Lieferung an den Kunden und bei jedem Wechsel von Hardware oder Werkzeugen \cite[Folie~29]{wert-km}.
 
 \begin{table}[htbp]
 \centering
@@ -126,7 +146,7 @@ Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person 
 \midrule
 \mbox{BL-1} Anforderungen & M1, 31.03.2027 & Lastenheft, Pflichtenheft Rev.~1.0, ICD-HW, ICD-SC, Gefährdungsanalyse, alle Pläne Rev.~1.0 & --\\
 \mbox{BL-2} Entwurf & M2, 05.07.2027 & Architektur, Safety-Konzept, Software, Simulation & 0.3.0\\
-\mbox{BL-3} Vorführung & M3, 30.11.2027 & Software auf dem Prototyp, Testdokumente T1--T4 & 0.8.0\\
+\mbox{BL-3} Vorführung & M3, 30.11.2027 & Software auf dem Prototyp, Scanner-Software R2 (EXT-01), Testdokumente T1--T4 & 0.8.0\\
 \mbox{BL-4} Messe & Freeze, 01.02.2028 & Messe-Variante & 0.9.0\\
 \mbox{BL-5} Produkt & M5, 31.07.2028 & finale Software, Safety-Nachweis, Dokumentation & 1.0.0\\
 \bottomrule
@@ -151,14 +171,14 @@ Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person 
 \toprule
 \kopf Klasse & Wann? & Wer entscheidet?\\
 \midrule
-1 & betrifft Vertrag, Meilenstein, Safety oder externe Schnittstelle & CCB und Kunde (bzw. Scanner-Team oder Ingenieurbüro)\\
+1 & betrifft Vertrag, Meilenstein, externe Schnittstelle, Sicherheitsnachweis oder Anforderung an \mbox{SF-01} bis \mbox{SF-05} & CCB und Kunde (bzw. Scanner-Team oder Ingenieurbüro); bei Meilensteinen der Lenkungsausschuss\\
 2 & nur im Projekt, mehrere KE betroffen & CCB\\
 3 & nur eine KE, keine Schnittstelle & Technische Leitung, das CCB wird informiert\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Ablauf.} Jede Änderung wird schriftlich in Jira beantragt, weil die antragstellende Person die Folgen meist nicht überblickt \cite[Folie~19]{wert-km}. Abbildung~\ref{fig:crablauf} zeigt den Ablauf. In der Analyse prüft die verantwortliche Person, welche Konfigurationseinheiten betroffen sind und wie viel Aufwand die Änderung macht. Der Senior-Entwickler bewertet die Folgen für die Sicherheit, das Risikomanagement die Risiken. Danach genehmigt das CCB den Antrag oder lehnt ihn mit Begründung ab. Ändert ein genehmigter Änderungsantrag Termine, passt die Projektleitung den Zeitplan an. Geprüft wird die Umsetzung immer von einer anderen Person als der, die sie umgesetzt hat. Zum Schluss kontrolliere ich, ob alle betroffenen Einheiten und Dokumente nachgezogen sind, und schließe den Antrag.
+\textbf{Ablauf.} Jede Änderung wird schriftlich in Jira beantragt, weil die antragstellende Person die Folgen meist nicht überblickt \cite[Folie~19]{wert-km}. Abbildung~\ref{fig:crablauf} zeigt den Ablauf, Anhang~\ref{anh:cr} einen ausgefüllten Antrag. In der Analyse prüft die verantwortliche Person, welche Konfigurationseinheiten betroffen sind und wie viel Aufwand die Änderung macht. Der Senior-Entwickler bewertet die Folgen für die Sicherheit, das Risikomanagement die Risiken. Danach genehmigt das CCB den Antrag oder lehnt ihn mit Begründung ab. Ändert ein genehmigter Änderungsantrag Termine, passt die Projektleitung den Zeitplan an. Geprüft wird die Umsetzung immer von einer anderen Person als der, die sie umgesetzt hat. Zum Schluss kontrolliere ich, ob alle betroffenen Einheiten und Dokumente nachgezogen sind, und schließe den Antrag.
 
 \begin{figure}[htbp]
 \centering
@@ -186,15 +206,15 @@ Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person 
 
 % =====================================================================
 \section{Überwachung und Fortschrittsüberprüfung}
-\textbf{Konfigurationsaudits.} Vor jeder Baseline prüft ein Audit, ob die Konfiguration vollständig und richtig ist. Was geprüft wird, legt dieser Plan fest. Durchführen wird das Audit die Qualitätssicherung, die unabhängig vom Entwicklungsteam ist \vgl{Qualitätsmanagementplan}{4}. Ohne bestandenes Audit wird das Quality Gate nicht bewertet.
+\textbf{Konfigurationsaudits.} Vor der Freigabe jeder Baseline prüft ein Audit, ob die Konfiguration vollständig und richtig ist. Was geprüft wird, legt dieser Plan fest. Das Audit führt die Qualitätssicherung durch, die unabhängig vom Entwicklungsteam ist \vgl{Qualitätsmanagementplan}{4}. Ohne bestandenes Audit wird das Quality Gate nicht bewertet.
 \begin{itemize}
   \item \textbf{Physisches Audit:} Alle Konfigurationseinheiten der Konfigurationsliste liegen im genannten Stand vor, Git, Dokumentenablage und Inventarliste stimmen überein, der Restore-Test ist bestanden.
   \item \textbf{Funktionales Audit:} Jede Anforderung der Baseline ist mit einem Testergebnis zu genau diesem Stand verknüpft, und alle Änderungsanträge der Baseline sind abgeschlossen.
 \end{itemize}
 
-\textbf{Kennzahlen.} Jeden Monat melde ich der Projektleitung für den Statusbericht zwei Zahlen: die offenen Änderungsanträge und Problemmeldungen nach Klasse und Schweregrad und die Zeit vom Antrag bis zur Entscheidung im CCB. Diese Zeit soll höchstens vier Wochen betragen, also zwei reguläre Sitzungen.
+\textbf{Kennzahlen.} Jeden Monat melde ich der Projektleitung für den Statusbericht zwei Kennzahlen: die offenen Änderungsanträge und Problemmeldungen nach Klasse und Schweregrad und die Zeit vom Antrag bis zur Entscheidung im CCB. Diese Zeit soll höchstens vier Wochen betragen, also zwei reguläre Sitzungen.
 
-\textbf{Fehler melden ohne Angst.} Als eigene Idee werten wir Meldungen nur je Konfigurationseinheit aus, nie je Person. Gerade Berufseinsteiger melden Fehler sonst aus Sorge vor einer schlechten Bewertung zu spät oder gar nicht \cite[Folie~20]{wert-km}. Für das Konfigurationsmanagement zählt nur, dass jeder Fehler früh in Jira steht.
+\textbf{Fehler melden ohne Angst.} Wir werten Meldungen nur je Konfigurationseinheit aus, nie je Person. Gerade Berufseinsteiger melden Fehler sonst aus Sorge vor einer schlechten Bewertung zu spät oder gar nicht \cite[Folie~20]{wert-km}. Für das Konfigurationsmanagement zählt nur, dass jeder Fehler früh in Jira steht.
 
 \textbf{Prüfung des Konfigurationsmanagements.} Auch meine eigene Arbeit wird geprüft \cite[Folie~15]{wert-km}. Die Qualitätssicherung kontrolliert in ihrem Prozessaudit jedes Quartal, ob dieser Plan eingehalten wird. Abweichungen bekomme ich als Maßnahme zurück.
 
@@ -208,7 +228,7 @@ Dieser Plan regelt, wie Stände gekennzeichnet, verwaltet und geändert werden, 
   \item \textbf{Risikomanagementplan:} bewertet die Risiken jedes Änderungsantrags im CCB \vgl{Risikomanagementplan}{2}.
 \end{itemize}
 
-\textbf{Zulieferer.} Änderungen am Schnittstellendokument zur Hardware (ICD-HW) und am Prototyp kommen nur über einen Änderungsantrag der Klasse~1 mit dem Ingenieurbüro ins Projekt; Umbauten trage ich in die Inventarliste ein. Die Scanner-Software liefert die Parallelgruppe 5a bis 15.09.2027; Änderungen am gemeinsamen Schnittstellendokument ICD-SC entscheiden wir mit ihr im CCB.
+\textbf{Zulieferer.} Änderungen am Schnittstellendokument zur Hardware (ICD-HW) und am Prototyp kommen nur über einen Änderungsantrag der Klasse~1 mit dem Ingenieurbüro ins Projekt; Umbauten trage ich in die Inventarliste ein. Änderungen am ICD-SC entscheiden wir mit Gruppe~5a im CCB. Bearbeitet wird es im Git von 5a, gültig ist nur die freigegebene Revision in unserer Dokumentenablage.
 
 % =====================================================================
 \clearpage
@@ -221,7 +241,7 @@ Dieser Plan regelt, wie Stände gekennzeichnet, verwaltet und geändert werden, 
 
 % =====================================================================
 \anhang
-\section{Änderungsantrag 0012}
+\section{Änderungsantrag 0012}\label{anh:cr}
 Ausgefüllter Änderungsantrag aus Jira (Beispiel).
 
 \begin{table}[h]
@@ -232,7 +252,7 @@ Ausgefüllter Änderungsantrag aus Jira (Beispiel).
 \midrule
 Nummer, Titel & \mbox{CR-0012}: Scan-Datensatz im ICD-SC um Zähler und Zeitstempel erweitern\\
 Antrag & Senior-Entwickler, 14.05.2027\\
-Klasse & 1 (externe Schnittstelle, Safety)\\
+Klasse & 1 (externe Schnittstelle, Anforderung an \mbox{SF-04})\\
 Betroffene KE & KE-DOC-06 ICD-SC (Rev.~1.0 $\rightarrow$ 2.0), KE-SW-05, KE-SW-04, KE-DOC-04, beim Scanner-Team KE-EXT-01\\
 Grund & veralteter Scan-Datensatz nicht erkennbar; \mbox{SF-04} prüft sonst falsche Maße\\
 Auswirkungen & ca. 8 Personentage; kein Meilenstein betroffen; Tests zu \mbox{SF-04} wiederholen\\
@@ -242,7 +262,24 @@ Status & abgeschlossen am 25.06.2027, enthalten in \mbox{BL-2}\\
 \end{tabularx}
 \end{table}
 
+\section{Konfigurationsliste (Beispiel)}\label{anh:konfliste}
+Auszug aus der Konfigurationsliste zu \mbox{BL-2}, beschränkt auf die sicherheitsrelevanten Konfigurationseinheiten, die von \mbox{CR-0012} oder vom ersten Messe-Parametersatz betroffen sind, und die Build-Umgebung, mit der sie übersetzt werden.
+
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\textwidth}{@{}L{1.9cm}L{2.3cm}L{1.4cm}L{3.0cm}L{1.1cm}Y@{}}
+\toprule
+\kopf ID & Bezeichnung & Stand & Ablageort & Safety & Änderung seit \mbox{BL-1}\\
+\midrule
+KE-SW-04 & Safety-Modul & 0.3.0 & Git, Tag \mbox{BL-2} & ja & neu (\mbox{BL-1} ohne Software); enthält \mbox{CR-0012}\\
+KE-DAT-02 & Parameter Messe & 0.3.0 & Git, Tag \mbox{BL-2} & ja & neu, erster Stand der Grenzwerte für die Messe\\
+KE-ENV-01 & Compiler und Build & GCC 13.2 & Git (Build-Skripte), Archiv Build-Rechner & ja & unverändert seit \mbox{BL-1}; Restore-Test bestanden\\
+KE-DOC-06 & ICD-SC (Scanner) & Rev.~2.0 & Dokumentenablage & ja & Rev.~1.0 $\rightarrow$ 2.0 durch \mbox{CR-0012} (Zähler, Zeitstempel)\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
 \section{Nutzung von KI-Werkzeugen}
 \textbf{Claude (Anthropic), Chat:} Prüfung der Pläne der Gruppen 5a und 5b auf Widersprüche (Termine, CCB, \mbox{CR-0012}, Quellen).
 
-\textbf{Claude Code (Anthropic):} Unterstützung in LaTeX und formale Prüfung des fertigen Plans.
+\textbf{Claude Code (Anthropic):} sprachliche Überarbeitung einzelner Formulierungen, Abgleich mit den finalen Plänen von 5a und 5b und Formulierung der daraus folgenden Ergänzungen, Unterstützung in LaTeX und formale Prüfung des fertigen Plans.
