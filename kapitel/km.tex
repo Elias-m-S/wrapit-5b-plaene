@@ -140,14 +140,14 @@ Auf den Zweig develop kommt Code nur nach einem Review durch eine zweite Person 
 \centering
 \caption{Baselines 1 bis 5}
 \label{tab:baselines}
-\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{2.5cm}YL{1.7cm}@{}}
+\begin{tabularx}{\textwidth}{@{}L{3.1cm}L{2.5cm}YL{2.3cm}@{}}
 \toprule
 \kopf Baseline & Meilenstein & Inhalt & Software\\
 \midrule
 \mbox{BL-1} Anforderungen & M1, 31.03.2027 & Lastenheft, Pflichtenheft Rev.~1.0, ICD-HW, ICD-SC, Gefährdungsanalyse, alle Pläne Rev.~1.0 & --\\
 \mbox{BL-2} Entwurf & M2, 05.07.2027 & Architektur, Safety-Konzept, Software, Simulation & 0.3.0\\
 \mbox{BL-3} Vorführung & M3, 30.11.2027 & Software auf dem Prototyp, Scanner-Software R2 (EXT-01), Testdokumente T1--T4 & 0.8.0\\
-\mbox{BL-4} Messe & Freeze, 01.02.2028 & Messe-Variante & 0.9.0\\
+\mbox{BL-4} Messe & Freeze, 01.02.2028 & Messe-Variante & 0.9.0+messe\\
 \mbox{BL-5} Produkt & M5, 31.07.2028 & finale Software, Safety-Nachweis, Dokumentation & 1.0.0\\
 \bottomrule
 \end{tabularx}
@@ -257,13 +257,13 @@ Betroffene KE & KE-DOC-06 ICD-SC (Rev.~1.0 $\rightarrow$ 2.0), KE-SW-05, KE-SW-0
 Grund & veralteter Scan-Datensatz nicht erkennbar; \mbox{SF-04} prüft sonst falsche Maße\\
 Auswirkungen & ca. 8 Personentage; kein Meilenstein betroffen; Tests zu \mbox{SF-04} wiederholen\\
 Entscheidung & CCB genehmigt am 26.05.2027, Kunde stimmt am 28.05.2027 zu\\
-Status & abgeschlossen am 25.06.2027, enthalten in \mbox{BL-2}\\
+Status & in 5b umgesetzt und in \mbox{BL-2} enthalten (25.06.2027); Abschluss nach Lieferung von R2 durch 5a (15.09.2027)\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Konfigurationsliste (Beispiel)}\label{anh:konfliste}
-Auszug aus der Konfigurationsliste zu \mbox{BL-2}, beschränkt auf die sicherheitsrelevanten Konfigurationseinheiten, die von \mbox{CR-0012} oder vom ersten Messe-Parametersatz betroffen sind, und die Build-Umgebung, mit der sie übersetzt werden.
+Auszug aus der Konfigurationsliste zu \mbox{BL-2} mit vier Beispielen sicherheitsrelevanter Konfigurationseinheiten, darunter die Build-Umgebung.
 
 \begin{table}[h]
 \centering\small
