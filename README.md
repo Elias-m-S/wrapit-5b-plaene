@@ -27,7 +27,7 @@ Dateiname `WrapIt_<Plan>_<Nachname>_Rev1.0.pdf` (z. B. `WrapIt_KM-Plan_Sehmsdorf
 | `kapitel/<plan>.tex` | Inhalt eines Plans inkl. Plantitel, Rolle, Änderungshistorie, Quellen und Anhang |
 | `rm.tex` … `qm.tex` | Einzeiler zum Kompilieren, z. B. `\def\plan{km}\input{main}` |
 | `eckdaten.md` | gemeinsame Projektannahmen aus allen Plänen, inkl. offener Widersprüche W1–W4 |
-| `referenz/` | die fünf Original-PDFs Rev. 1.0 zum Vergleichen |
+| `referenz/` | Original-PDFs Rev. 1.0 und finale Fassungen (KM, ZP, 5a: PO, SM) zum Vergleichen |
 
 ## Kompilieren
 
